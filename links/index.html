@@ -141,17 +141,17 @@
 
   <script>
     const ITEMS = {
+      song_latest: {
+        href: "https://kaoruchan333.github.io/songs/wakaranai-kara/",
+        ico: "🎵",
+        title: "新曲『わからないから』（33秒試聴・全歌詞・物語）",
+        sub: "「わかり合えない」から始まるやさしさの一曲"
+      },
       mail: {
         href: "https://kaoruchan333.github.io/kokoro-5/",
         ico: "✉️",
         title: "無料5通の手紙『感情を消さずに、自分の中心へ戻る』",
-        sub: "登録無料・まずここから（音声＆記事プレゼント）"
-      },
-      music: {
-        href: "https://kaoruchan333.github.io/kaoru-music/",
-        ico: "🎵",
-        title: "かおるちゃんの歌（無料試聴アプリ）",
-        sub: "『らしさ』『そこに生まれるノーサイド』リピート再生"
+        sub: "登録無料・まずここから（2日おき全5通で自動終了）"
       },
       shop: {
         href: "https://suzuri.jp/himi_tenkawa/",
@@ -180,12 +180,12 @@
     };
 
     const ORDER_MAP = {
-      default: ["mail", "music", "shop", "note", "consult", "hub"],
-      yt_himi: ["shop", "music", "mail", "note", "hub", "consult"],
-      ig_terakoya: ["shop", "hub", "music", "mail", "note", "consult"],
-      yt_kaoru: ["mail", "music", "note", "consult", "shop", "hub"],
-      note: ["mail", "music", "consult", "shop", "hub", "note"],
-      music: ["music", "shop", "mail", "note", "consult", "hub"]
+      default: ["song_latest", "mail", "note", "shop", "consult", "hub"],
+      yt_himi: ["shop", "song_latest", "mail", "note", "hub", "consult"],
+      ig_terakoya: ["song_latest", "shop", "mail", "note", "hub", "consult"],
+      yt_kaoru: ["song_latest", "mail", "note", "consult", "shop", "hub"],
+      note: ["mail", "song_latest", "consult", "shop", "hub", "note"],
+      music: ["mail", "shop", "note", "consult", "hub", "song_latest"]
     };
 
     const from = new URLSearchParams(location.search).get("from") || "default";
