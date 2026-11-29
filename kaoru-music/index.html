@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#141210" />
   <title>かおるちゃんの歌 | 前田薫</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
   <style>
     :root {
       --bg: #141210;
@@ -220,8 +220,12 @@
       color: var(--muted);
       margin-top: 2px;
     }
-    .lyrics-toggle {
-      width: 100%;
+    .action-row {
+      display: flex;
+      gap: 10px;
+    }
+    .lyrics-toggle, .share-btn {
+      flex: 1;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
@@ -230,6 +234,10 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+    }
+    .share-btn {
+      border-color: rgba(229, 164, 84, 0.35);
+      color: var(--accent);
     }
     .lyrics-box {
       display: none;
@@ -261,12 +269,12 @@
     </header>
 
     <div class="artwork-wrap" id="artworkWrap">
-      <img src="./icon-512.png" alt="かおるちゃんの歌 ジャケット" />
+      <img src="./icon-512.png?v=2" alt="かおるちゃんの歌 ジャケット" />
     </div>
 
     <div class="now-meta">
-      <h2 class="now-title" id="nowTitle">らしさ</h2>
-      <p class="now-artist" id="nowArtist">前田薫（ボーカル）</p>
+      <h2 class="now-title" id="nowTitle">わからないから</h2>
+      <p class="now-artist" id="nowArtist">前田薫</p>
     </div>
 
     <div class="progress-wrap">
@@ -289,18 +297,22 @@
     <section class="section-card">
       <div class="section-head">
         <span>プレイリスト</span>
-        <span id="trackCount">2曲</span>
+        <span id="trackCount">8曲</span>
       </div>
       <div class="track-list" id="trackList"></div>
     </section>
 
     <div>
-      <button class="lyrics-toggle" id="lyricsToggle">歌詞を見る</button>
+      <div class="action-row">
+        <button class="lyrics-toggle" id="lyricsToggle">歌詞を見る</button>
+        <button class="share-btn" id="shareBtn">人にシェアする</button>
+      </div>
       <div class="lyrics-box" id="lyricsBox"></div>
     </div>
 
     <p class="install-tip">
-      iPhoneのSafariで開いて「共有（□↑）→ ホーム画面に追加」を押すと、アプリのようにワンタップで聴けます。
+      URLをLINE等で送るだけで、相手もそのまま全曲聴けます。<br />
+      iPhoneのSafariで「共有（□↑）→ ホーム画面に追加」を押すとアプリのように使えます。
     </p>
 
     <audio id="audio" preload="metadata" playsinline></audio>
@@ -308,6 +320,99 @@
 
   <script>
     const TRACKS = [
+      {
+        title: "わからないから",
+        artist: "前田薫",
+        subtitle: "2026・新曲（薫ちゃん声版）",
+        src: "./audio/wakaranai.mp3",
+        lyrics: `[1番]
+朝の光で　ちいさな声
+おなかか　外か　抱っこなのか
+言葉を持たない　あなたの前で
+私は　じっと耳をすます
+
+[サビ]
+わからないから　そばにいる
+わからないから　手をのばす
+わかったつもりが　いちばん遠い
+今日も　あなたをわかろうとする
+
+[2番]
+同じ言葉で　暮らすひと
+言ったでしょうと　口をとがらせ
+わかってほしいと　願うたびに
+私は　何を見ていたろう
+
+[サビ]
+わからないから　そばにいる
+わからないから　手をのばす
+わかったつもりが　いちばん遠い
+今日も　あなたをわかろうとする
+
+[橋]
+言葉の届かぬ　旅先で
+身ぶりで笑った　あの日のように
+あなたに向けた　とげの先に
+映っていたのは　私だった
+
+[ラストサビ]
+わからないから　そばにいる
+わからないから　手をのばす
+わかったつもりが　いちばん遠い
+今日も　あなたをわかろうとする
+
+[締め]
+わからないから　そばにいる
+わからないから……`
+      },
+      {
+        title: "傘をたたんで",
+        artist: "前田薫",
+        subtitle: "2026・新曲（薫ちゃん声版）",
+        src: "./audio/kasa.mp3",
+        lyrics: `[1番]
+窓を閉じても
+雨は鳴る
+目をそらしても
+影はつく
+晴れたはずの空に
+また 雲がくる
+
+[サビ]
+光も 影も
+雨も 晴れも
+消さなくていい
+そのまま 降らせて
+泣いた空の あとに
+土は やわらかい
+
+[2番]
+傘をたたんで
+濡れてみる
+その影の奥
+何がある
+痛む場所のそばに
+ただ 灯（ひ）がともる
+
+[サビ]
+光も 影も
+雨も 晴れも
+消さなくていい
+そのまま 降らせて
+泣いた空の あとに
+土は やわらかい
+
+[橋]
+あの雨は
+何を 知らせに来たの
+冷たさの 奥で
+誰が 待っていたの
+
+[締め]
+雨のあと
+光も 影も
+そのままで`
+      },
       {
         title: "らしさ",
         artist: "前田薫",
@@ -394,6 +499,232 @@
 
 逆境と出会いが重なりあえば
 そこに生まれるノーサイド`
+      },
+      {
+        title: "めおとみち",
+        artist: "前田薫",
+        subtitle: "スタジオ収録（作曲：そがひろし）",
+        src: "./audio/meotomichi.mp3",
+        lyrics: `続けることでわかることがある
+続けることで気づくことがある
+
+喧嘩ばかりしてきたけれど
+それも続けてきたことで
+続けることで感謝をし、
+続けることで愛を知り。
+
+生きてることは続けることで、続けることは生きること
+
+ありがとう、愛してる、おかげさまで今がある
+
+ありがとう今もこれからも
+二人で歩く夫婦道
+
+続けることで生まれるものもある
+続けることで失うものもある
+
+喧嘩ばかりしてきたけれど
+それでも、続けてきたことで
+
+続けるしかない人生を知り
+続けるしかない道があり
+
+生きることとは歩むこと
+歩むこととは生きること
+
+ありがとう、愛してる、おかげさまで今がある
+
+あなたと続けるこの道は
+生まれて死ぬまで夫婦みち
+
+続けることで感謝をし、続けることで愛を知り
+生きることは続けることで、続けることは生きること
+
+ありがとう、愛してる、おかげさまで今がある
+
+今まで今もこれからも、本当にありがとう
+
+夫婦みち`
+      },
+      {
+        title: "どうせそうなる",
+        artist: "前田薫",
+        subtitle: "スタジオ収録（作曲：そがひろし）",
+        src: "./audio/douse.mp3",
+        lyrics: `互いのリズムが
+重なり合う
+想いを乗せて
+届けたい音色
+
+音符が踊り
+奏で合えば
+君の夢は叶うだろう
+
+音のない
+世界に
+メロディーを
+楽しむ言葉に
+載せていこう
+
+どうせそうなる。 そうなる。
+一歩踏み出し
+自分の色で
+楽しめば
+
+どうせそうなる。 そうなる。
+気の向くままに
+あとは音色を
+楽しむだけさ。
+
+互いの想いが
+重なり合う
+白いキャンパスに
+溢れるアートを！
+
+色が重なり
+まざりあえば
+僕らの夢は叶うだろう
+
+味気ない
+世界に魂を
+言葉に、言霊を
+乗せて
+
+どうせそうなる。そうなる。
+流れるままに
+歩みだせば
+奏でるだけさ
+
+どうせそうなる。そうなる。
+一歩踏み出し
+あとは世界を、楽しむだけさ
+
+どうせそうなる。 そうなる。
+一歩踏み出し
+自分の色で
+楽しめば
+
+どうせそうなる。 そうなる。
+気の向くままに
+あとは音色を
+楽しむだけさ
+
+君の夢は
+僕らの夢は叶うだろう`
+      },
+      {
+        title: "出会いの数だけ世界は広がる",
+        artist: "前田薫",
+        subtitle: "スタジオ収録（作曲：そがひろし）",
+        src: "./audio/deai.mp3",
+        lyrics: `何が見えてるの？　それは本当なの？
+信じる事はとても大事で危険
+
+たまには見えるもの疑って
+見えない想いを信じてみなよ
+
+何が聞こえるの？　それは本当なの？
+信じる事はとても大事で危険
+
+たまには聴こえるもの疑って
+聞こえない想いを信じてみなよ
+
+出会いの数だけ世界は広がる
+同じもの見てる人はこの世にいないんだ
+出会いの数だけ世界が変わる
+人の数だけの景色があるよ
+
+何を知ってるの？　それは本当なの？
+信じる事はとても大事で危険
+
+人はそれぞれ違うもの
+受け取り方も違うもの
+
+出会いの数だけ世界は広がる
+同じものを見てる人はこの世にいないんだ
+出会いの数だけ世界が変わる
+人の数だけの物語がある
+
+出会いの数だけ世界が広がる
+同じ言葉聞く人はこの世にいないんだ
+出会いの数だけ世界は変わる
+人の数だけの意味が生まれる
+
+たまには伝える言葉をかえて
+見えない想いを信じてみなよ。`
+      },
+      {
+        title: "桜の音色",
+        artist: "前田薫",
+        subtitle: "スタジオ収録（作曲：そがひろし）",
+        src: "./audio/sakura.mp3",
+        lyrics: `つぼみが奏で始める
+ふと立ち止まる桜木の下で
+今という瞬間（とき）と永遠（とわ）と
+長いようで、短いようで
+
+振り返る君の笑顔に
+全ての闇が消えていく
+
+心地い風の香りと
+歌い始めた桜のつぼみ
+
+そっと寄り添い握る手に
+全ての温もり 感じた
+
+今までごめんね
+素直になれたとき
+四月の音色が響き渡る
+これからは 「ありがとう」を
+告げようと・・・
+
+風が温め始める
+ふと立ち止まる桜木の下で
+
+夕日という終わりと どこかの始まりと
+綺麗なようで儚いようで
+
+遠く見つめる眼差しに
+愛しい気持ちが溢れ出す
+
+美しい陽の光と
+歌い始めた桜のつぼみ
+
+そっと寄り添い抱く肩に
+君の弱さを感じた
+
+こんなに怖かったんだね
+君の気持ちに触れたとき
+
+四月の音色が響き渡る
+これからは 僕が君を 守ろうと・・・
+
+守ってるようで攻めていた
+愛してるようで愛されてた
+与えてるようで求めていた
+傷つけて来て 気づけた・・・
+
+信じられない気持ちは
+本当は自分への気持ちで
+疑う心も・・・
+
+たとえどんなに苦しくても
+ふと立ち止まる桜木の下で
+
+全てを解り、全てを許し
+甘いようで厳しいようで
+
+頬を伝うその涙に
+（やっと）弱さを愛せたんだ
+
+ここからの全てを
+その一美（ひとみ）に注ぎ込む
+
+さくらの音色が響き渡る
+これからは 互いが 一つだと・・・
+
+花びらが舞い始める
+ふと立ち止まる桜木の下で`
       }
     ];
 
@@ -414,9 +745,9 @@
     const lyricsToggle = document.getElementById("lyricsToggle");
     const lyricsIconBtn = document.getElementById("lyricsIconBtn");
     const lyricsBox = document.getElementById("lyricsBox");
+    const shareBtn = document.getElementById("shareBtn");
 
     let currentIdx = 0;
-    // repeatMode: 'all' | 'one' | 'off'
     let repeatMode = "all";
     let isSeeking = false;
 
@@ -434,7 +765,7 @@
         title: t.title,
         artist: t.artist,
         album: "かおるちゃんの歌",
-        artwork: [{ src: "./icon-512.png", sizes: "512x512", type: "image/png" }]
+        artwork: [{ src: "./icon-512.png?v=2", sizes: "512x512", type: "image/png" }]
       });
       navigator.mediaSession.setActionHandler("play", () => playTrack());
       navigator.mediaSession.setActionHandler("pause", () => pauseTrack());
@@ -533,6 +864,23 @@
     lyricsToggle.addEventListener("click", toggleLyrics);
     lyricsIconBtn.addEventListener("click", toggleLyrics);
 
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "かおるちゃんの歌 | 前田薫",
+        text: `前田薫の歌『${TRACKS[currentIdx].title}』ほか全${TRACKS.length}曲を聴いてみてください`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const orig = shareBtn.textContent;
+        shareBtn.textContent = "URLをコピーしました！";
+        setTimeout(() => { shareBtn.textContent = orig; }, 2000);
+      } catch (_) {}
+    });
+
     audio.addEventListener("loadedmetadata", () => {
       durTime.textContent = fmt(audio.duration);
     });
@@ -563,7 +911,9 @@
     });
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
 
     loadTrack(0, false);
