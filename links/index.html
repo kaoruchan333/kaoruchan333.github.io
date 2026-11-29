@@ -169,7 +169,13 @@
         href: "https://suzuri.jp/himi_tenkawa/",
         ico: "🐾",
         title: "ひみショップ（点描画Tシャツ・マグ・グッズ）",
-        sub: "完成品7種＋ひみベストショットのカスタム制作相談も受付中"
+        sub: "完成品7種を販売中（売上は天川寺子屋資金へ）"
+      },
+      himi_order: {
+        href: "https://kaoruchan333.github.io/himi-order/",
+        ico: "🎨",
+        title: "ひみ写真から選ぶオーダー専用ページ",
+        sub: "好きなひみの絵柄・アイテム・プリント位置を3ステップでリクエスト"
       },
       note: {
         href: "https://note.com/nanbodemo",
@@ -192,12 +198,12 @@
     };
 
     const ORDER_MAP = {
-      default: ["songs_all", "single_300", "song_latest", "mail", "shop", "note", "consult", "hub"],
-      yt_himi: ["shop", "songs_all", "single_300", "mail", "note", "hub", "consult", "song_latest"],
-      ig_terakoya: ["songs_all", "single_300", "shop", "mail", "note", "hub", "consult", "song_latest"],
-      yt_kaoru: ["songs_all", "single_300", "mail", "note", "consult", "shop", "hub", "song_latest"],
-      note: ["mail", "songs_all", "single_300", "consult", "shop", "hub", "note", "song_latest"],
-      music: ["single_300", "songs_all", "mail", "shop", "note", "consult", "hub", "song_latest"]
+      default: ["songs_all", "single_300", "song_latest", "mail", "shop", "himi_order", "note", "consult", "hub"],
+      yt_himi: ["shop", "himi_order", "songs_all", "single_300", "mail", "note", "hub", "consult", "song_latest"],
+      ig_terakoya: ["songs_all", "single_300", "shop", "himi_order", "mail", "note", "hub", "consult", "song_latest"],
+      yt_kaoru: ["songs_all", "single_300", "mail", "note", "consult", "shop", "himi_order", "hub", "song_latest"],
+      note: ["mail", "songs_all", "single_300", "consult", "shop", "himi_order", "hub", "note", "song_latest"],
+      music: ["single_300", "songs_all", "mail", "shop", "himi_order", "note", "consult", "hub", "song_latest"]
     };
 
     const from = new URLSearchParams(location.search).get("from") || "default";
