@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ひみショップ｜写真から選ぶオーダー専用ページ</title>
+  <meta name="description" content="天川の猫仙人ひみのベストショット＆点描画アートから、好きな絵柄・アイテム・プリント位置や大きさを選んでオーダーできる専用ページです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #ffffff;
+      --ink: #222624;
+      --muted: #626b66;
+      --accent: #2f5d50;
+      --accent-dark: #204238;
+      --warm: #b57b45;
+      --soft: #efe9de;
+      --line: #e2dacd;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 88px; }
+    .top-nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 13px; margin-bottom: 20px;
+    }
+    .top-nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .top-nav a:hover { text-decoration: underline; }
+    .hero {
+      background: linear-gradient(150deg, #253d36 0%, #375a4f 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 34px 24px;
+      margin-bottom: 26px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11.5px; letter-spacing: 0.12em;
+      padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.15);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(24px, 5vw, 34px); line-height: 1.35; margin-bottom: 10px;
+    }
+    .hero p { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 640px; }
+    .hero-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; text-decoration: none;
+      font-size: 13.5px; font-weight: 700; background: #fff; color: var(--accent-dark);
+    }
+    .hero-btn.ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    .step-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px 20px; margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .step-head h2 { font-family: 'Shippori Mincho', serif; font-size: 19px; }
+    .step-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .art-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px;
+    }
+    .art-card {
+      border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: #faf8f4; cursor: pointer; transition: border-color 0.15s, transform 0.1s;
+      text-align: left; padding: 0; font-family: inherit;
+    }
+    .art-card:hover { border-color: #9cb5ac; }
+    .art-card.selected {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.18);
+      background: #f1f7f4;
+    }
+    .art-card img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #f2eee6;
+    }
+    .art-meta { padding: 10px 10px 11px; }
+    .art-no { font-size: 11px; font-weight: 700; color: var(--accent); }
+    .art-name { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; margin-top: 2px; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      appearance: none; border: 1.5px solid var(--line); background: #fff;
+      color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 500;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.selected { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+
+    .summary-box {
+      background: #f3f7f5; border: 1.5px solid #c5dbd3; border-radius: 16px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .summary-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .summary-text {
+      width: 100%; min-height: 110px; border: 1px solid #d5e2dd; border-radius: 10px;
+      padding: 12px; font-family: inherit; font-size: 13.5px; background: #fff; color: var(--ink);
+      resize: vertical;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-primary {
+      appearance: none; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 13px 20px; border-radius: 12px; font-family: inherit; font-size: 14.5px; font-weight: 700;
+      background: var(--warm); color: #fff; text-decoration: none;
+    }
+    .btn-secondary {
+      appearance: none; border: 1.5px solid var(--accent); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700;
+      background: #fff; color: var(--accent); text-decoration: none;
+    }
+    .btn-primary:hover, .btn-secondary:hover { opacity: 0.92; }
+    .toast { font-size: 12.5px; color: var(--accent); font-weight: 700; margin-top: 8px; min-height: 20px; }
+
+    .note-list { font-size: 13.5px; color: var(--muted); padding-left: 18px; }
+    .note-list li + li { margin-top: 6px; }
+
+    footer {
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line);
+      text-align: center; font-size: 12.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="/links/">← 前田 薫 リンク一覧へ</a>
+      <div>
+        <a href="https://suzuri.jp/himi_tenkawa/products" target="_blank" rel="noopener">完成品ショップ（SUZURI）</a> ・
+        <a href="/songs/">うた試聴館</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">HIMI CUSTOM ORDER</span>
+      <h1>ひみの写真から選ぶ<br>オーダー専用ページ</h1>
+      <p>完成品だけでなく、「このひみでTシャツを作ってほしい」「左胸に小さく入れてほしい」「背中に大きく入れてほしい」というご希望を、下の3ステップでそのままリクエストできます。いただいたご要望をもとにSUZURIへ専用アイテムをご用意します。</p>
+      <div class="hero-actions">
+        <a class="hero-btn" href="https://suzuri.jp/himi_tenkawa/products" target="_blank" rel="noopener">すぐ買える完成品を見る（SUZURI）→</a>
+        <a class="hero-btn ghost" href="#step1">カスタムをえらぶ ↓</a>
+      </div>
+    </header>
+
+    <section class="step-box" id="step1">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h2>好きなひみの絵柄をえらぶ</h2>
+      </div>
+      <p class="step-sub">気になるカードを1枚タップしてください。InstagramやYouTubeで見つけた別の写真をご希望の場合は「その他（SNSの写真）」を選べます。</p>
+      <div class="art-grid" id="artGrid"></div>
+    </section>
+
+    <section class="step-box">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>アイテムと色をえらぶ</h2>
+      </div>
+      <p class="step-sub">アイテム（1つ選択）</p>
+      <div class="chip-group" id="itemChips"></div>
+      <p class="step-sub" style="margin-top:16px;">ベースの色（1つ選択）</p>
+      <div class="chip-group" id="colorChips"></div>
+    </section>
+
+    <section class="step-box">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h2>プリントの位置と大きさをえらぶ</h2>
+      </div>
+      <p class="step-sub">SUZURIでは前面・背面やサイズ感も自由に調整できます。</p>
+      <div class="chip-group" id="posChips"></div>
+    </section>
+
+    <section class="step-box">
+      <div class="step-head">
+        <span class="step-num">4</span>
+        <h2>このままオーダーを送る</h2>
+      </div>
+      <div class="summary-box">
+        <div class="summary-label">選ばれた内容（自動作成・そのままコピーできます）</div>
+        <textarea id="summaryText" class="summary-text" readonly></textarea>
+        <div class="action-row">
+          <button type="button" class="btn-secondary" id="copyBtn">注文メモをコピーする</button>
+          <a class="btn-primary" id="sendBtn" href="/consult/?topic=himi-custom-goods">この内容で制作リクエストを送る →</a>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+      <ul class="note-list">
+        <li>リクエスト自体は<strong>無料</strong>です。ご希望に合わせてSUZURIへ専用ページをご用意し、URLをお知らせします（ご購入はSUZURIの通常価格で安心決済）。</li>
+        <li>「文字（HIMI OF TENKAWA等）を入れてほしい／消してほしい」などの細かいご希望も、そのまま備考に書き添えてください。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>天川の猫仙人 ひみ 公式オーダーページ</p>
+      <p style="margin-top:4px;">すべての売上は天川寺子屋の資金になります。</p>
+    </footer>
+  </div>
+
+  <script>
+    const ARTS = [
+      { id: "No.01", name: "純ジッパーから覗くひみ（点描画）", img: "/himi-order/img/01_pure_zipper.jpg" },
+      { id: "No.02", name: "正面ドアップ純点描画ひみ", img: "/himi-order/img/02_frontal_stipple.jpg" },
+      { id: "No.03", name: "子猫ひみ（クローズアップ点描画）", img: "/himi-order/img/03_kitten_stipple.jpg" },
+      { id: "No.04", name: "雪景色を歩くひみ（点描画）", img: "/himi-order/img/04_snow_stipple.jpg" },
+      { id: "No.05", name: "大峯山・女人結界とひみ（点描画）", img: "/himi-order/img/05_kekkai_stipple.jpg" },
+      { id: "No.06", name: "和紙と草むらのひみ「希実」（水墨風）", img: "/himi-order/img/06_grass_sumie.jpg" },
+      { id: "No.07", name: "天川の清流と紅葉のひみ（丸紋）", img: "/himi-order/img/07_tenkawa_river.jpg" },
+      { id: "No.08", name: "立体ジッパーひみ（極小ロゴ入り）", img: "/himi-order/img/08_zipper_logo.jpg" },
+      { id: "その他", name: "SNS・YouTubeの別のひみ写真で相談", img: "/himi-order/img/01_pure_zipper.jpg" }
+    ];
+    const ITEMS = ["Tシャツ", "トレーナー（スウェット）", "パーカー", "トートバッグ", "マグカップ", "ステッカー", "その他（相談）"];
+    const COLORS = ["白（ホワイト）", "生成り（ナチュラル）", "薄グレー（アッシュ）", "黒・チャコール", "おまかせ"];
+    const POSITIONS = [
+      "前面・中央に標準サイズ",
+      "左胸にワンポイント（小さめ）",
+      "背面に大きめ（バックプリント）",
+      "おまかせ（いちばん映える配置）"
+    ];
+
+    const state = {
+      art: ARTS[0],
+      item: ITEMS[0],
+      color: COLORS[0],
+      pos: POSITIONS[0]
+    };
+
+    function renderArts() {
+      const grid = document.getElementById("artGrid");
+      grid.innerHTML = "";
+      ARTS.forEach(a => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "art-card" + (state.art.id === a.id ? " selected" : "");
+        btn.innerHTML = `
+          <img src="${a.img}" alt="${a.name}" loading="lazy">
+          <div class="art-meta">
+            <div class="art-no">${a.id}</div>
+            <div class="art-name">${a.name}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => { state.art = a; renderArts(); updateSummary(); });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderChips(elId, list, key) {
+      const wrap = document.getElementById(elId);
+      wrap.innerHTML = "";
+      list.forEach(val => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (state[key] === val ? " selected" : "");
+        btn.textContent = val;
+        btn.addEventListener("click", () => { state[key] = val; renderChips(elId, list, key); updateSummary(); });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const text = [
+        "【ひみショップ カスタム制作リクエスト】",
+        `・絵柄：${state.art.id} ${state.art.name}`,
+        `・アイテム：${state.item}`,
+        `・ベース色：${state.color}`,
+        `・プリント位置／大きさ：${state.pos}`,
+        "・その他ご希望：（文字の有無や別写真などあればご記入ください）"
+      ].join("\n");
+      document.getElementById("summaryText").value = text;
+      const encoded = encodeURIComponent(text);
+      document.getElementById("sendBtn").href = `/consult/?topic=himi-custom-goods&memo=${encoded}`;
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("summaryText").value;
+      try {
+        await navigator.clipboard.writeText(txt);
+        document.getElementById("toast").textContent = "注文メモをコピーしました！そのまま相談フォームに貼り付けできます。";
+      } catch {
+        document.getElementById("summaryText").select();
+        document.execCommand("copy");
+        document.getElementById("toast").textContent = "注文メモをコピーしました！";
+      }
+    });
+
+    renderArts();
+    renderChips("itemChips", ITEMS, "item");
+    renderChips("colorChips", COLORS, "color");
+    renderChips("posChips", POSITIONS, "pos");
+    updateSummary();
+  </script>
+</body>
+</html>
