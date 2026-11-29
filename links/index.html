@@ -141,6 +141,12 @@
 
   <script>
     const ITEMS = {
+      songs_all: {
+        href: "https://kaoruchan333.github.io/songs/",
+        ico: "🎧",
+        title: "うた試聴館｜全8曲試聴（2曲は無料フル公開）",
+        sub: "『わからないから』『傘をたたんで』『ノーサイド』『らしさ』ほか全曲試聴"
+      },
       song_latest: {
         href: "https://kaoruchan333.github.io/songs/wakaranai-kara/",
         ico: "🎵",
@@ -163,7 +169,7 @@
         href: "https://suzuri.jp/himi_tenkawa/",
         ico: "🐾",
         title: "ひみショップ（点描画Tシャツ・マグ・グッズ）",
-        sub: "天川の猫仙人ひみ公式グッズ（売上は寺子屋資金へ）"
+        sub: "完成品7種＋ひみベストショットのカスタム制作相談も受付中"
       },
       note: {
         href: "https://note.com/nanbodemo",
@@ -186,12 +192,12 @@
     };
 
     const ORDER_MAP = {
-      default: ["song_latest", "single_300", "mail", "note", "shop", "consult", "hub"],
-      yt_himi: ["shop", "song_latest", "single_300", "mail", "note", "hub", "consult"],
-      ig_terakoya: ["song_latest", "single_300", "shop", "mail", "note", "hub", "consult"],
-      yt_kaoru: ["song_latest", "single_300", "mail", "note", "consult", "shop", "hub"],
-      note: ["mail", "song_latest", "single_300", "consult", "shop", "hub", "note"],
-      music: ["single_300", "mail", "shop", "note", "consult", "hub", "song_latest"]
+      default: ["songs_all", "single_300", "song_latest", "mail", "shop", "note", "consult", "hub"],
+      yt_himi: ["shop", "songs_all", "single_300", "mail", "note", "hub", "consult", "song_latest"],
+      ig_terakoya: ["songs_all", "single_300", "shop", "mail", "note", "hub", "consult", "song_latest"],
+      yt_kaoru: ["songs_all", "single_300", "mail", "note", "consult", "shop", "hub", "song_latest"],
+      note: ["mail", "songs_all", "single_300", "consult", "shop", "hub", "note", "song_latest"],
+      music: ["single_300", "songs_all", "mail", "shop", "note", "consult", "hub", "song_latest"]
     };
 
     const from = new URLSearchParams(location.search).get("from") || "default";
