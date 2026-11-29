@@ -147,6 +147,12 @@
         title: "新曲『わからないから』（33秒試聴・全歌詞・物語）",
         sub: "「わかり合えない」から始まるやさしさの一曲"
       },
+      single_300: {
+        href: "https://note.com/nanbodemo/n/nfef749f8ab4e",
+        ico: "💿",
+        title: "『わからないから』デジタルシングル（300円）",
+        sub: "フル音源＋純カラオケ＋全歌詞＆祈り（売上は天川寺子屋基金へ）"
+      },
       mail: {
         href: "https://kaoruchan333.github.io/kokoro-5/",
         ico: "✉️",
@@ -180,12 +186,12 @@
     };
 
     const ORDER_MAP = {
-      default: ["song_latest", "mail", "note", "shop", "consult", "hub"],
-      yt_himi: ["shop", "song_latest", "mail", "note", "hub", "consult"],
-      ig_terakoya: ["song_latest", "shop", "mail", "note", "hub", "consult"],
-      yt_kaoru: ["song_latest", "mail", "note", "consult", "shop", "hub"],
-      note: ["mail", "song_latest", "consult", "shop", "hub", "note"],
-      music: ["mail", "shop", "note", "consult", "hub", "song_latest"]
+      default: ["song_latest", "single_300", "mail", "note", "shop", "consult", "hub"],
+      yt_himi: ["shop", "song_latest", "single_300", "mail", "note", "hub", "consult"],
+      ig_terakoya: ["song_latest", "single_300", "shop", "mail", "note", "hub", "consult"],
+      yt_kaoru: ["song_latest", "single_300", "mail", "note", "consult", "shop", "hub"],
+      note: ["mail", "song_latest", "single_300", "consult", "shop", "hub", "note"],
+      music: ["single_300", "mail", "shop", "note", "consult", "hub", "song_latest"]
     };
 
     const from = new URLSearchParams(location.search).get("from") || "default";
