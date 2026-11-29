@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>うた試聴館｜前田 薫（かおるちゃん）全8曲試聴</title>
+  <meta name="description" content="奈良・天川村から届ける前田薫（かおるちゃん）のオリジナル楽曲 全8曲の試聴ページ。『わからないから』『傘をたたんで』『そこに生まれるノーサイド』『らしさ』など、まず36秒から気軽に聴いてみてください。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --card: #ffffff;
+      --ink: #222624;
+      --muted: #646c67;
+      --accent: #2f5d50;
+      --accent-dark: #21443a;
+      --warm: #b57b45;
+      --soft: #ece6db;
+      --line: #e2dacd;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 80px; }
+    .top-nav {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; font-size: 13px;
+    }
+    .top-nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .top-nav a:hover { text-decoration: underline; }
+    .hero {
+      background: linear-gradient(155deg, #253d36 0%, #375a4f 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(33, 68, 58, 0.14);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.35;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .hero p { font-size: 14.5px; color: rgba(255,255,255,0.88); max-width: 600px; }
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 21px;
+      color: var(--ink);
+      margin: 34px 0 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before {
+      content: ""; width: 4px; height: 22px; border-radius: 4px; background: var(--accent);
+    }
+    .song-list { display: grid; gap: 16px; }
+    .song-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .song-card.is-playing {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(47, 93, 80, 0.12);
+    }
+    .song-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .song-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 20px; font-weight: 700; color: var(--ink);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--soft); color: var(--muted);
+    }
+    .badge.new { background: #fbeee2; color: #9c5d22; }
+    .badge.free { background: #e3f2ec; color: #1e6049; }
+    .badge.paid { background: #eef1f7; color: #364e7a; }
+    .song-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .player-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: #f9f7f3;
+      border: 1px solid #ece5d8;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .play-btn {
+      appearance: none; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 9px 14px; border-radius: 999px;
+      background: var(--accent); color: #fff;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .play-btn:hover { background: var(--accent-dark); }
+    .play-btn.secondary {
+      background: #fff; color: var(--accent); border: 1.5px solid var(--accent);
+    }
+    .play-btn.secondary:hover { background: #edf5f2; }
+    .play-btn.active { background: var(--warm); border-color: var(--warm); color: #fff; }
+    .progress-wrap {
+      flex: 1 1 160px; display: flex; align-items: center; gap: 8px; min-width: 150px;
+    }
+    .progress-bar {
+      flex: 1; height: 6px; background: #dfd8cb; border-radius: 999px; overflow: hidden; cursor: pointer;
+    }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
+    .time-label { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 72px; text-align: right; }
+    .song-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 13px;
+    }
+    .action-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 13px; border-radius: 10px; text-decoration: none; font-weight: 700;
+    }
+    .action-link.primary { background: var(--warm); color: #fff; }
+    .action-link.primary:hover { opacity: 0.92; }
+    .action-link.ghost { background: var(--soft); color: var(--ink); }
+    .action-link.ghost:hover { background: #e3dacb; }
+
+    .box-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-top: 18px;
+    }
+    .box-card h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 19px; margin-bottom: 8px;
+    }
+    .box-card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 18px; border-radius: 12px; text-decoration: none;
+      font-size: 14px; font-weight: 700;
+      background: var(--accent); color: #fff;
+    }
+    .cta-btn.warm { background: var(--warm); }
+    .cta-btn.outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+    .cta-btn:hover { opacity: 0.92; }
+
+    footer {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line);
+      text-align: center; font-size: 12.5px; color: var(--muted);
+    }
+    footer p + p { margin-top: 6px; }
+    @media (max-width: 560px) {
+      .hero { padding: 28px 20px; }
+      .song-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="/links/">← 前田 薫 リンク一覧へ</a>
+      <div>
+        <a href="/songs/wakaranai-kara/">『わからないから』特設</a> ・
+        <a href="/kokoro-5/">5通の手紙</a> ・
+        <a href="https://suzuri.jp/himi_tenkawa" target="_blank" rel="noopener">ひみショップ</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="hero-eyebrow">TENKAWA MUSIC ARCHIVE</span>
+      <h1>前田 薫 うた試聴館（全8曲）</h1>
+      <p>奈良・天川村の暮らしと、人との対話から生まれたオリジナル楽曲の試聴ページです。まずは全曲36秒の試聴から気軽に聴いてみてください。無料フル公開中の2曲は、そのまま最後までお聴きいただけます。</p>
+    </header>
+
+    <h2 class="section-title">新曲（デジタルシングル）</h2>
+    <div class="song-list" id="list-new"></div>
+
+    <h2 class="section-title">無料フル公開中（試聴もフルもそのまま聴けます）</h2>
+    <div class="song-list" id="list-free"></div>
+
+    <h2 class="section-title">スタジオ収録曲（36秒試聴）</h2>
+    <div class="song-list" id="list-studio"></div>
+
+    <h2 class="section-title">ひみショップ ＆ ひみベストショット制作</h2>
+    <div class="box-card">
+      <h3>猫仙人ひみのオリジナルグッズ（SUZURI）</h3>
+      <p>天川村の猫仙人「ひみ」の点描画Tシャツ・トレーナー・パーカー・トート・ステッカー・マグカップを並べています。</p>
+      <div class="cta-row">
+        <a class="cta-btn warm" href="https://suzuri.jp/himi_tenkawa" target="_blank" rel="noopener">ひみショップを見る（SUZURI）→</a>
+      </div>
+    </div>
+
+    <div class="box-card">
+      <h3>「このひみの写真でシャツを作って！」カスタム制作リクエスト</h3>
+      <p>完成品ラインナップだけでなく、InstagramやYouTubeで気に入った<strong>ひみのベストショット</strong>を選んで「この写真でTシャツ・トレーナー・マグを作ってほしい」というオーダーも受け付けています。気になる写真や動画の場面を添えて、気軽にご連絡ください。</p>
+      <div class="cta-row">
+        <a class="cta-btn outline" href="/consult/?topic=himi-custom-goods">ひみ写真カスタム制作を相談する →</a>
+      </div>
+    </div>
+
+    <div class="box-card">
+      <h3>もっと深く受け取りたい方へ</h3>
+      <p>歌の背景にある「心の整え方」を5通の無料メールでお届けしています。自分のペースで読める手紙です。</p>
+      <div class="cta-row">
+        <a class="cta-btn" href="/kokoro-5/">5通の手紙を受け取る（無料）→</a>
+        <a class="cta-btn outline" href="https://note.com/nanbodemo" target="_blank" rel="noopener">noteで物語を読む →</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>作詞・歌：前田 薫（かおるちゃん）</p>
+      <p>デジタルシングルおよびひみショップの売上は、天川寺子屋の資金になります。</p>
+    </footer>
+  </div>
+
+  <audio id="globalAudio" preload="none"></audio>
+
+  <script>
+    const SONGS = [
+      {
+        group: "new",
+        id: "wakaranai",
+        title: "わからないから",
+        badges: [{ text: "NEW", cls: "new" }, { text: "デジタルシングル 300円", cls: "paid" }],
+        desc: "「わかったふり」を手放して、わからないままそばにいる優しさを歌った1曲。",
+        previewUrl: "/songs/previews/wakaranai_preview.mp3",
+        fullUrl: null,
+        actions: [
+          { label: "フル音源＋カラオケを受け取る（300円・note）", href: "https://note.com/nanbodemo/n/nfef749f8ab4e", primary: true, external: true },
+          { label: "歌詞と物語を見る", href: "/songs/wakaranai-kara/", primary: false, external: false }
+        ]
+      },
+      {
+        group: "new",
+        id: "kasa",
+        title: "傘をたたんで",
+        badges: [{ text: "NEW", cls: "new" }, { text: "36秒試聴", cls: "" }],
+        desc: "消そうとするほど戻ってくる気持ちに、傘をたたんで濡れてみる歌。光も影も、消さなくていい。",
+        previewUrl: "/songs/previews/kasa_preview.mp3",
+        fullUrl: null,
+        actions: [
+          { label: "フル音源配信はnoteで順次公開予定", href: "https://note.com/nanbodemo", primary: false, external: true }
+        ]
+      },
+      {
+        group: "free",
+        id: "noside",
+        title: "そこに生まれるノーサイド",
+        badges: [{ text: "無料フル公開", cls: "free" }],
+        desc: "勝ち負けや正しさの向こう側で、お互いを認め合える瞬間のうた。試聴もフルもそのまま聴けます。",
+        previewUrl: "/songs/previews/noside_preview.mp3",
+        fullUrl: "/kaoru-music/audio/noside.mp3",
+        actions: []
+      },
+      {
+        group: "free",
+        id: "rashisa",
+        title: "らしさ",
+        badges: [{ text: "無料フル公開", cls: "free" }],
+        desc: "誰かの型に合わせなくていい。あなたらしさをそのまま抱きしめる1曲。試聴もフルもそのまま聴けます。",
+        previewUrl: "/songs/previews/rashisa_preview.mp3",
+        fullUrl: "/kaoru-music/audio/rashisa.mp3",
+        actions: []
+      },
+      {
+        group: "studio",
+        id: "deai",
+        title: "出会いの数だけ世界は広がる",
+        badges: [{ text: "36秒試聴", cls: "" }],
+        desc: "人との出会いひとつひとつが、自分の世界を静かに広げてくれる。",
+        previewUrl: "/songs/previews/deai_preview.mp3",
+        fullUrl: null,
+        actions: []
+      },
+      {
+        group: "studio",
+        id: "douse",
+        title: "どうせそうなる",
+        badges: [{ text: "36秒試聴", cls: "" }],
+        desc: "肩の力を抜いて「どうせそうなる」と微笑みながら歩いていく応援歌。",
+        previewUrl: "/songs/previews/douse_preview.mp3",
+        fullUrl: null,
+        actions: []
+      },
+      {
+        group: "studio",
+        id: "meotomichi",
+        title: "めおとみち",
+        badges: [{ text: "36秒試聴", cls: "" }],
+        desc: "並び歩く日々のぬくもりと感謝を綴った1曲。",
+        previewUrl: "/songs/previews/meotomichi_preview.mp3",
+        fullUrl: null,
+        actions: []
+      },
+      {
+        group: "studio",
+        id: "sakura",
+        title: "桜の音色",
+        badges: [{ text: "36秒試聴", cls: "" }],
+        desc: "春風に揺れる桜のように、そっと心に寄り添うメロディ。",
+        previewUrl: "/songs/previews/sakura_preview.mp3",
+        fullUrl: null,
+        actions: []
+      }
+    ];
+
+    const audio = document.getElementById("globalAudio");
+    let currentKey = null; // `${id}:${mode}`
+
+    function fmt(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function render() {
+      const containers = {
+        new: document.getElementById("list-new"),
+        free: document.getElementById("list-free"),
+        studio: document.getElementById("list-studio")
+      };
+      for (const s of SONGS) {
+        const card = document.createElement("article");
+        card.className = "song-card";
+        card.id = `card-${s.id}`;
+        const badgesHtml = s.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join("");
+        const fullBtnHtml = s.fullUrl
+          ? `<button class="play-btn secondary" data-id="${s.id}" data-mode="full" data-url="${s.fullUrl}">▶ フルで聴く（無料）</button>`
+          : "";
+        const actionsHtml = s.actions.length
+          ? `<div class="song-actions">${s.actions.map(a =>
+              `<a class="action-link ${a.primary ? "primary" : "ghost"}" href="${a.href}" ${a.external ? 'target="_blank" rel="noopener"' : ''}>${a.label} →</a>`
+            ).join("")}</div>`
+          : "";
+        card.innerHTML = `
+          <div class="song-head">
+            <h3 class="song-title">${s.title}</h3>
+            <div class="badges">${badgesHtml}</div>
+          </div>
+          <p class="song-desc">${s.desc}</p>
+          <div class="player-row">
+            <button class="play-btn" data-id="${s.id}" data-mode="preview" data-url="${s.previewUrl}">▶ 試聴（36秒）</button>
+            ${fullBtnHtml}
+            <div class="progress-wrap">
+              <div class="progress-bar" data-id="${s.id}"><div class="progress-fill" id="fill-${s.id}"></div></div>
+              <span class="time-label" id="time-${s.id}">0:00 / 0:36</span>
+            </div>
+          </div>
+          ${actionsHtml}
+        `;
+        containers[s.group].appendChild(card);
+      }
+
+      document.querySelectorAll(".play-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const mode = btn.dataset.mode;
+          const url = btn.dataset.url;
+          const key = `${id}:${mode}`;
+          if (currentKey === key && !audio.paused) {
+            audio.pause();
+            updateUI();
+            return;
+          }
+          if (currentKey !== key) {
+            audio.src = url;
+            currentKey = key;
+          }
+          audio.play().then(updateUI).catch(() => {});
+        });
+      });
+
+      document.querySelectorAll(".progress-bar").forEach(bar => {
+        bar.addEventListener("click", e => {
+          const id = bar.dataset.id;
+          if (!currentKey || !currentKey.startsWith(id + ":") || !isFinite(audio.duration)) return;
+          const rect = bar.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        });
+      });
+    }
+
+    function updateUI() {
+      document.querySelectorAll(".song-card").forEach(c => c.classList.remove("is-playing"));
+      document.querySelectorAll(".play-btn").forEach(btn => {
+        const key = `${btn.dataset.id}:${btn.dataset.mode}`;
+        const isThis = currentKey === key && !audio.paused;
+        btn.classList.toggle("active", isThis);
+        if (btn.dataset.mode === "preview") {
+          btn.textContent = isThis ? "⏸ 停止" : "▶ 試聴（36秒）";
+        } else {
+          btn.textContent = isThis ? "⏸ 停止（フル）" : "▶ フルで聴く（無料）";
+        }
+        if (isThis) {
+          document.getElementById(`card-${btn.dataset.id}`)?.classList.add("is-playing");
+        }
+      });
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (!currentKey) return;
+      const id = currentKey.split(":")[0];
+      const fill = document.getElementById(`fill-${id}`);
+      const time = document.getElementById(`time-${id}`);
+      if (fill && isFinite(audio.duration) && audio.duration > 0) {
+        fill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      }
+      if (time) {
+        time.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+      }
+    });
+    audio.addEventListener("ended", updateUI);
+    audio.addEventListener("pause", updateUI);
+
+    render();
+  </script>
+</body>
+</html>
