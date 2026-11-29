@@ -1,10 +1,10 @@
-const CACHE_NAME = 'kaoru-music-v1';
+const CACHE_NAME = 'kaoru-music-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-512.png',
-  './apple-touch-icon.png'
+  './icon-512.png?v=2',
+  './apple-touch-icon.png?v=2'
 ];
 
 self.addEventListener('install', (e) => {
@@ -24,6 +24,12 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.url.endsWith('.mp3')) return;
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    fetch(e.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });
