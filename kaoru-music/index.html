@@ -365,7 +365,7 @@
       {
         title: "わからないから",
         artist: "前田薫",
-        subtitle: "2026・新曲（薫ちゃん声版）",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
         src: "./audio/wakaranai.mp3",
         lyrics: `[1番]
 朝の光で　ちいさな声
@@ -410,7 +410,7 @@
       {
         title: "傘をたたんで",
         artist: "前田薫",
-        subtitle: "2026・新曲（薫ちゃん声版）",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
         src: "./audio/kasa.mp3",
         lyrics: `[1番]
 窓を閉じても
@@ -458,7 +458,7 @@
       {
         title: "らしさ",
         artist: "前田薫",
-        subtitle: "2026・薫ちゃん声版",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
         src: "./audio/rashisa.mp3",
         lyrics: `[1番]
 泣いていいよ、悲しいときは
@@ -504,7 +504,7 @@
       {
         title: "そこに生まれるノーサイド",
         artist: "前田薫",
-        subtitle: "2026・薫ちゃん声版",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
         src: "./audio/noside.mp3",
         lyrics: `ただひたすらに
 ただ真っ直ぐに
@@ -545,7 +545,7 @@
       {
         title: "めおとみち",
         artist: "前田薫",
-        subtitle: "スタジオ収録（作曲：そがひろし）",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
         src: "./audio/meotomichi.mp3",
         lyrics: `続けることでわかることがある
 続けることで気づくことがある
@@ -591,7 +591,7 @@
       {
         title: "どうせそうなる",
         artist: "前田薫",
-        subtitle: "スタジオ収録（作曲：そがひろし）",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
         src: "./audio/douse.mp3",
         lyrics: `互いのリズムが
 重なり合う
@@ -657,7 +657,7 @@
       {
         title: "出会いの数だけ世界は広がる",
         artist: "前田薫",
-        subtitle: "スタジオ収録（作曲：そがひろし）",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
         src: "./audio/deai.mp3",
         lyrics: `何が見えてるの？　それは本当なの？
 信じる事はとても大事で危険
@@ -698,7 +698,7 @@
       {
         title: "桜の音色",
         artist: "前田薫",
-        subtitle: "スタジオ収録（作曲：そがひろし）",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
         src: "./audio/sakura.mp3",
         lyrics: `つぼみが奏で始める
 ふと立ち止まる桜木の下で
@@ -904,7 +904,7 @@
       const t = TRACKS[currentIdx];
       audio.src = t.src;
       nowTitle.textContent = t.title;
-      nowArtist.textContent = `${t.artist} ・ ${t.subtitle}`;
+      nowArtist.textContent = t.subtitle;
       lyricsBox.textContent = t.lyrics;
       seekBar.value = 0;
       curTime.textContent = "0:00";
