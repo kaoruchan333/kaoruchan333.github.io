@@ -181,6 +181,45 @@
       color: var(--muted);
       padding: 2px 6px 10px;
     }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mini-btn.active {
+      color: var(--accent);
+      border-color: rgba(229, 164, 84, 0.5);
+      background: var(--accent-soft);
+    }
+    .move-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .move-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .move-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
     .track-list {
       display: flex;
       flex-direction: column;
@@ -290,14 +329,17 @@
       <button class="icon-btn" id="prevBtn" title="前の曲" aria-label="前の曲">⏮</button>
       <button class="play-btn" id="playBtn" title="再生 / 一時停止" aria-label="再生">▶</button>
       <button class="icon-btn" id="nextBtn" title="次の曲" aria-label="次の曲">⏭</button>
-      <button class="icon-btn" id="lyricsIconBtn" title="歌詞" aria-label="歌詞">♪</button>
+      <button class="icon-btn" id="shuffleBtn" title="シャッフル再生" aria-label="シャッフル再生">🔀</button>
     </div>
     <div class="mode-badge" id="modeBadge">全曲リピート ON（CD連続再生）</div>
 
     <section class="section-card">
       <div class="section-head">
         <span>プレイリスト</span>
-        <span id="trackCount">8曲</span>
+        <div class="head-actions">
+          <button class="mini-btn" id="reorderToggleBtn" type="button">曲順を変える</button>
+          <span id="trackCount">8曲</span>
+        </div>
       </div>
       <div class="track-list" id="trackList"></div>
     </section>
@@ -733,6 +775,8 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const repeatBtn = document.getElementById("repeatBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const reorderToggleBtn = document.getElementById("reorderToggleBtn");
     const seekBar = document.getElementById("seekBar");
     const curTime = document.getElementById("curTime");
     const durTime = document.getElementById("durTime");
@@ -743,12 +787,34 @@
     const trackCountEl = document.getElementById("trackCount");
     const modeBadge = document.getElementById("modeBadge");
     const lyricsToggle = document.getElementById("lyricsToggle");
-    const lyricsIconBtn = document.getElementById("lyricsIconBtn");
     const lyricsBox = document.getElementById("lyricsBox");
     const shareBtn = document.getElementById("shareBtn");
 
+    const ORDER_KEY = "kaoru_music_order_v2";
+    function loadSavedOrder() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ORDER_KEY) || "null");
+        if (!Array.isArray(saved) || saved.length !== TRACKS.length) return;
+        const bySrc = new Map(TRACKS.map((t) => [t.src, t]));
+        const reordered = saved.map((s) => bySrc.get(s)).filter(Boolean);
+        if (reordered.length === TRACKS.length) {
+          TRACKS.splice(0, TRACKS.length, ...reordered);
+        }
+      } catch (_) {}
+    }
+    function saveOrder() {
+      try {
+        localStorage.setItem(ORDER_KEY, JSON.stringify(TRACKS.map((t) => t.src)));
+      } catch (_) {}
+    }
+    loadSavedOrder();
+
     let currentIdx = 0;
     let repeatMode = "all";
+    let shuffleMode = false;
+    let reorderMode = false;
+    let shuffleQueue = [];
+    let shuffleHistory = [];
     let isSeeking = false;
 
     function fmt(sec) {
@@ -756,6 +822,23 @@
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateModeBadge() {
+      const repLabel =
+        repeatMode === "all" ? "全曲リピート ON" :
+        repeatMode === "one" ? "1曲リピート ON" : "リピート OFF";
+      const shufLabel = shuffleMode ? " ・ シャッフル ON" : "";
+      modeBadge.textContent = `${repLabel}${shufLabel}`;
+    }
+
+    function refillShuffleQueue(excludeIdx) {
+      const pool = TRACKS.map((_, i) => i).filter((i) => i !== excludeIdx);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      shuffleQueue = pool;
     }
 
     function updateMediaSession() {
@@ -773,6 +856,18 @@
       navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
     }
 
+    function moveTrack(fromIdx, delta) {
+      const toIdx = fromIdx + delta;
+      if (toIdx < 0 || toIdx >= TRACKS.length) return;
+      const currentSrc = TRACKS[currentIdx].src;
+      const [moved] = TRACKS.splice(fromIdx, 1);
+      TRACKS.splice(toIdx, 0, moved);
+      currentIdx = TRACKS.findIndex((t) => t.src === currentSrc);
+      saveOrder();
+      if (shuffleMode) refillShuffleQueue(currentIdx);
+      renderList();
+    }
+
     function renderList() {
       trackCountEl.textContent = `${TRACKS.length}曲`;
       trackListEl.innerHTML = TRACKS.map((t, i) => `
@@ -782,11 +877,24 @@
             <div class="track-name">${t.title}</div>
             <div class="track-sub">${t.subtitle}</div>
           </div>
+          ${reorderMode ? `
+            <div class="move-btns">
+              <button class="move-btn" type="button" data-move="-1" data-idx="${i}" ${i === 0 ? "disabled" : ""} aria-label="上へ">↑</button>
+              <button class="move-btn" type="button" data-move="1" data-idx="${i}" ${i === TRACKS.length - 1 ? "disabled" : ""} aria-label="下へ">↓</button>
+            </div>
+          ` : ""}
         </div>
       `).join("");
       trackListEl.querySelectorAll(".track-item").forEach((el) => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest(".move-btn")) return;
           loadTrack(Number(el.dataset.idx), true);
+        });
+      });
+      trackListEl.querySelectorAll(".move-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveTrack(Number(btn.dataset.idx), Number(btn.dataset.move));
         });
       });
     }
@@ -822,13 +930,25 @@
     function prevTrack() {
       if (audio.currentTime > 3) {
         audio.currentTime = 0;
+      } else if (shuffleMode && shuffleHistory.length > 0) {
+        const prevIdx = shuffleHistory.pop();
+        loadTrack(prevIdx, true);
       } else {
         loadTrack(currentIdx - 1, true);
       }
     }
 
     function nextTrack() {
-      loadTrack(currentIdx + 1, true);
+      if (shuffleMode) {
+        shuffleHistory.push(currentIdx);
+        if (shuffleQueue.length === 0) {
+          refillShuffleQueue(currentIdx);
+        }
+        const nextIdx = shuffleQueue.shift();
+        loadTrack(nextIdx, true);
+      } else {
+        loadTrack(currentIdx + 1, true);
+      }
     }
 
     playBtn.addEventListener("click", () => {
@@ -842,27 +962,40 @@
         repeatMode = "one";
         repeatBtn.textContent = "🔂";
         repeatBtn.classList.add("active");
-        modeBadge.textContent = "1曲リピート ON";
       } else if (repeatMode === "one") {
         repeatMode = "off";
         repeatBtn.textContent = "🔁";
         repeatBtn.classList.remove("active");
-        modeBadge.textContent = "リピート OFF（最後まで再生）";
       } else {
         repeatMode = "all";
         repeatBtn.textContent = "🔁";
         repeatBtn.classList.add("active");
-        modeBadge.textContent = "全曲リピート ON（CD連続再生）";
       }
+      updateModeBadge();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      shuffleMode = !shuffleMode;
+      shuffleBtn.classList.toggle("active", shuffleMode);
+      if (shuffleMode) {
+        shuffleHistory = [];
+        refillShuffleQueue(currentIdx);
+      }
+      updateModeBadge();
+    });
+
+    reorderToggleBtn.addEventListener("click", () => {
+      reorderMode = !reorderMode;
+      reorderToggleBtn.classList.toggle("active", reorderMode);
+      reorderToggleBtn.textContent = reorderMode ? "完了" : "曲順を変える";
+      renderList();
     });
 
     function toggleLyrics() {
       const open = lyricsBox.classList.toggle("open");
       lyricsToggle.textContent = open ? "歌詞を閉じる" : "歌詞を見る";
-      lyricsIconBtn.classList.toggle("active", open);
     }
     lyricsToggle.addEventListener("click", toggleLyrics);
-    lyricsIconBtn.addEventListener("click", toggleLyrics);
 
     shareBtn.addEventListener("click", async () => {
       const shareData = {
