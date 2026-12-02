@@ -148,6 +148,17 @@
     .note-list { font-size: 13.5px; color: var(--muted); padding-left: 18px; }
     .note-list li + li { margin-top: 6px; }
 
+    .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+    .ba-card { background: #fbf9f4; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .ba-pair { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; gap: 6px; }
+    .ba-pair img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+    .ba-arrow { text-align: center; font-weight: 700; color: var(--accent); font-size: 18px; }
+    .ba-cap { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .ba-cap strong { color: var(--ink); display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .trust-item { background: #eef4ef; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--ink); }
+    .trust-item strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 13.5px; }
+
     footer {
       margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line);
       text-align: center; font-size: 12.5px; color: var(--muted);
@@ -173,6 +184,57 @@
         <a class="hero-btn ghost" href="#step1">カスタムをえらぶ ↓</a>
       </div>
     </header>
+
+    <section class="step-box">
+      <div class="step-head">
+        <span class="step-num">★</span>
+        <h2>本物のひみ写真が、こうやって一点ものになります</h2>
+      </div>
+      <p class="step-sub">天川村で暮らす本物の猫仙人ひみの写真をもとに、毛並みや瞳の表情をそのまま残したアートに仕上げてグッズにします。</p>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="/himi-order/img/real_himi_grass.jpg" alt="本物のひみ写真（草原）">
+            <div class="ba-arrow">→</div>
+            <img src="/himi-order/img/06_grass_sumie.jpg" alt="アート仕上がり（草原のひみ）">
+          </div>
+          <div class="ba-cap"><strong>実物写真 → 墨絵・点描アートへ</strong>お気に入りの1枚から、Tシャツ・トレーナー・マグカップに映える専用データをお作りします。</div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="/himi-order/img/real_himi_kitten.jpg" alt="本物のひみ写真（子猫の頃）">
+            <div class="ba-arrow">→</div>
+            <img src="/himi-order/img/03_kitten_stipple.jpg" alt="アート仕上がり（子猫のひみ点描）">
+          </div>
+          <div class="ba-cap"><strong>淡路島で出会った子猫の頃 → 点描画へ</strong>左胸のワンポイントから背面プリントまで、お好みの位置・大きさで1点から注文できます。</div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="/himi-order/img/real_himi_jacket.jpg" alt="本物のひみ写真（ジャケットから顔を出す横顔）">
+            <div class="ba-arrow">→</div>
+            <img src="/himi-order/img/01_pure_zipper.jpg" alt="アート仕上がり（ジャケットひみ点描）">
+          </div>
+          <div class="ba-cap"><strong>ジャケット横顔の実物写真 → 精密点描画へ</strong>一番人気の定番モチーフ。白・生成り・黒どのボディ色にも美しく映えます。</div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-pair">
+            <img src="/himi-order/img/real_himi_kekkai.jpg" alt="本物のひみ写真（女人結界門の道）">
+            <div class="ba-arrow">→</div>
+            <img src="/himi-order/img/05_kekkai_stipple.jpg" alt="アート仕上がり（女人結界門のひみ点描）">
+          </div>
+          <div class="ba-cap"><strong>天川・女人結界門の道 → 風景アートへ</strong>天川村の空気感ごとまとえる一枚。トートバッグや背面プリントにおすすめです。</div>
+        </div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item"><strong>① 制作リクエストは無料・安心決済</strong>仕上がりイメージをご確認後、納得いただいてからSUZURIの通常価格でご購入いただけます。</div>
+        <div class="trust-item"><strong>② 1枚から・押し売りゼロ</strong>「まずは相談だけ」「この公式写真で作れる？」だけでも大歓迎です。</div>
+        <div class="trust-item"><strong>③ 子どもたちの未来へ循環</strong>売上は手数料を除いた全額が、奈良・天川寺子屋の資金になります。</div>
+      </div>
+      <ul class="note-list" style="margin-top:14px; background:#faf7f0; padding:12px 16px 12px 30px; border-radius:10px; border:1px solid var(--line);">
+        <li><strong>著作権・公式ルール</strong>：掲載しているひみ写真・点描画アートの著作権はすべて前田薫（天川寺子屋）に帰属します。ご購入品は個人でお楽しみいただく用途に限り、無断転載・商用転売・二次加工はお控えください。</li>
+        <li><strong>カスタム対象写真について</strong>：リクエストいただけるのは、前田薫が撮影した公式のひみ写真・動画（Instagram／YouTube／本ページ掲載分）に限ります。</li>
+      </ul>
+    </section>
 
     <section class="step-box" id="step1">
       <div class="step-head">
@@ -225,7 +287,7 @@
 
     <footer>
       <p>天川の猫仙人 ひみ 公式オーダーページ</p>
-      <p style="margin-top:4px;">すべての売上は天川寺子屋の資金になります。</p>
+      <p style="margin-top:4px;">すべての売上は手数料を除いた全額が天川寺子屋の資金になります。</p>
     </footer>
   </div>
 
