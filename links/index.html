@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>天川の猫仙人 ひみ × 伴走者・前田 薫｜公式リンク</title>
   <meta name="description" content="奈良・天川村から届ける、猫仙人ひみと伴走者・前田薫の歌・言葉・天川寺子屋への入口。" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "前田 薫（かおるちゃん）",
+    "description": "奈良県天川村を拠点に、心の整体・かおる塾（コーチング）・天川寺子屋設立・オリジナル楽曲制作に取り組む伴走者。猫仙人ひみのパートナー。",
+    "url": "https://kaoruchan333.github.io/links/",
+    "sameAs": [
+      "https://kaoruchan333.github.io/songs/",
+      "https://kaoruchan333.github.io/himi-order/",
+      "https://note.com/nanbodemo",
+      "https://suzuri.jp/himi_tenkawa/"
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f6f2ea;
@@ -144,8 +159,20 @@
       songs_all: {
         href: "https://kaoruchan333.github.io/songs/",
         ico: "🎧",
-        title: "うた試聴館｜全8曲試聴（2曲は無料フル公開）",
-        sub: "『わからないから』『傘をたたんで』『ノーサイド』『らしさ』ほか全曲試聴"
+        title: "うた試聴館｜全9曲試聴（2曲は無料フル公開）",
+        sub: "『夢叶える時』『わからないから』『傘をたたんで』『ノーサイド』ほか全曲試聴"
+      },
+      yumekanaeru: {
+        href: "https://kaoruchan333.github.io/songs/yumekanaeru-toki/",
+        ico: "🌟",
+        title: "最新復刻『夢叶える時』（36秒試聴・歌詞・フル音源300円）",
+        sub: "作曲：そがひろし／作詞・歌：前田薫（手数料を除いた全額・寺子屋資金へ）"
+      },
+      utahon: {
+        href: "https://note.com/nanbodemo/n/n08533ad958d0",
+        ico: "📚",
+        title: "『歌と詩の本（復活版）』全12曲まとめ本（1,000円）",
+        sub: "歌と詩と祈りの一冊（手数料を除いた全額・天川寺子屋資金へ）"
       },
       song_latest: {
         href: "https://kaoruchan333.github.io/songs/wakaranai-kara/",
@@ -157,7 +184,7 @@
         href: "https://note.com/nanbodemo/n/nfef749f8ab4e",
         ico: "📖",
         title: "歌『わからないから』の歌詞と祈り（応援・フル音源もこちら）",
-        sub: "歌詞・試聴無料／読了後にフル音源MP3＆WAV（300円・寺子屋資金）"
+        sub: "歌詞・試聴無料／読了後にフル音源MP3＆WAV（300円・手数料を除いた全額を寺子屋資金へ）"
       },
       mail: {
         href: "https://kaoruchan333.github.io/kokoro-5/",
@@ -198,12 +225,12 @@
     };
 
     const ORDER_MAP = {
-      default: ["songs_all", "single_300", "song_latest", "mail", "shop", "himi_order", "note", "consult", "hub"],
-      yt_himi: ["shop", "himi_order", "songs_all", "single_300", "mail", "note", "hub", "consult", "song_latest"],
-      ig_terakoya: ["songs_all", "single_300", "shop", "himi_order", "mail", "note", "hub", "consult", "song_latest"],
-      yt_kaoru: ["songs_all", "single_300", "mail", "note", "consult", "shop", "himi_order", "hub", "song_latest"],
-      note: ["mail", "songs_all", "single_300", "consult", "shop", "himi_order", "hub", "note", "song_latest"],
-      music: ["single_300", "songs_all", "mail", "shop", "himi_order", "note", "consult", "hub", "song_latest"]
+      default: ["songs_all", "yumekanaeru", "utahon", "single_300", "song_latest", "mail", "shop", "himi_order", "note", "consult", "hub"],
+      yt_himi: ["shop", "himi_order", "songs_all", "yumekanaeru", "utahon", "single_300", "mail", "note", "hub", "consult", "song_latest"],
+      ig_terakoya: ["songs_all", "yumekanaeru", "utahon", "single_300", "shop", "himi_order", "mail", "note", "hub", "consult", "song_latest"],
+      yt_kaoru: ["songs_all", "yumekanaeru", "utahon", "single_300", "mail", "note", "consult", "shop", "himi_order", "hub", "song_latest"],
+      note: ["mail", "utahon", "songs_all", "yumekanaeru", "single_300", "consult", "shop", "himi_order", "hub", "note", "song_latest"],
+      music: ["yumekanaeru", "utahon", "single_300", "songs_all", "mail", "shop", "himi_order", "note", "consult", "hub", "song_latest"]
     };
 
     const from = new URLSearchParams(location.search).get("from") || "default";
