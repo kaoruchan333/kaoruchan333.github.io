@@ -3,8 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>うた試聴館｜前田 薫（かおるちゃん）全8曲試聴</title>
-  <meta name="description" content="奈良・天川村から届ける前田薫（かおるちゃん）のオリジナル楽曲 全8曲の試聴ページ。『わからないから』『傘をたたんで』『そこに生まれるノーサイド』『らしさ』など、まず36秒から気軽に聴いてみてください。">
+  <title>うた試聴館｜前田 薫（かおるちゃん）全9曲試聴</title>
+  <meta name="description" content="奈良・天川村から届ける前田薫（かおるちゃん）のオリジナル楽曲 全9曲の試聴ページ。『夢叶える時（復刻版）』『わからないから』『傘をたたんで』『そこに生まれるノーサイド』『らしさ』など、まず36秒から気軽に聴いてみてください。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicAlbum",
+    "name": "かおるちゃんのうた試聴館（前田 薫 オリジナル楽曲集）",
+    "url": "https://kaoruchan333.github.io/songs/",
+    "byArtist": {
+      "@type": "Person",
+      "name": "前田 薫（かおるちゃん）",
+      "url": "https://kaoruchan333.github.io/links/",
+      "sameAs": ["https://note.com/nanbodemo", "https://suzuri.jp/himi_tenkawa"]
+    },
+    "numTracks": 9,
+    "offers": [
+      { "@type": "Offer", "name": "デジタルシングル『夢叶える時（復刻版）』", "price": "300", "priceCurrency": "JPY", "url": "https://note.com/nanbodemo/n/na594a96dcc8c" },
+      { "@type": "Offer", "name": "デジタルシングル『わからないから』", "price": "300", "priceCurrency": "JPY", "url": "https://note.com/nanbodemo/n/nfef749f8ab4e" },
+      { "@type": "Offer", "name": "『歌と詩の本（復活版）』全12曲まとめ本", "price": "1000", "priceCurrency": "JPY", "url": "https://note.com/nanbodemo/n/n08533ad958d0" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
@@ -220,17 +240,18 @@
     </div>
 
     <div class="box-card">
-      <h3>もっと深く受け取りたい方へ</h3>
-      <p>歌の背景にある「心の整え方」を5通の無料メールでお届けしています。自分のペースで読める手紙です。</p>
+      <h3>全12曲の歌詞と物語をまとめた『歌と詩の本（復活版）』</h3>
+      <p>『家族ブランコ』『夫婦道』『桜の音色』『どうせそうなる』『旅人』など全12曲の歌と詩を一冊にまとめました。手元に置いてゆっくり味わいたい方・天川寺子屋を応援したい方はこちらから。</p>
       <div class="cta-row">
-        <a class="cta-btn" href="/kokoro-5/">5通の手紙を受け取る（無料）→</a>
+        <a class="cta-btn" href="https://note.com/nanbodemo/n/n08533ad958d0" target="_blank" rel="noopener">『歌と詩の本（復活版）』を読む・応援する（1,000円）→</a>
+        <a class="cta-btn outline" href="/kokoro-5/">無料5通の手紙を受け取る →</a>
         <a class="cta-btn outline" href="https://note.com/nanbodemo" target="_blank" rel="noopener">noteで物語を読む →</a>
       </div>
     </div>
 
     <footer>
       <p>作詞・歌：前田 薫（かおるちゃん）</p>
-      <p>デジタルシングルおよびひみショップの売上は、天川寺子屋の資金になります。</p>
+      <p>デジタルシングル・うた本およびひみショップの売上は、手数料を除いた全額が天川寺子屋の資金になります。</p>
     </footer>
   </div>
 
@@ -238,6 +259,19 @@
 
   <script>
     const SONGS = [
+      {
+        group: "new",
+        id: "yumekanaeru",
+        title: "夢叶える時（復刻版）",
+        badges: [{ text: "NEW", cls: "new" }, { text: "デジタルシングル 300円", cls: "paid" }],
+        desc: "2018年ライブの原点曲を復刻。作曲：そがひろし／作詞・歌：前田薫。夢を追うすべての人の背中を静かに押す1曲。",
+        previewUrl: "/songs/previews/yumekanaeru_preview.mp3",
+        fullUrl: null,
+        actions: [
+          { label: "物語を読む ＆ フル音源で応援する（note 300円）", href: "https://note.com/nanbodemo/n/na594a96dcc8c", primary: true, external: true },
+          { label: "歌詞と36秒試聴の特設ページを見る", href: "/songs/yumekanaeru-toki/", primary: false, external: false }
+        ]
+      },
       {
         group: "new",
         id: "wakaranai",
