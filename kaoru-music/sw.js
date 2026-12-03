@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaoru-music-v14';
+const CACHE_NAME = 'kaoru-music-v17';
 const ASSETS = [
   './',
   './index.html',
