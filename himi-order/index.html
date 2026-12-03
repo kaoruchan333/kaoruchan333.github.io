@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ひみショップ｜写真から選ぶオーダー専用ページ</title>
   <meta name="description" content="天川の猫仙人ひみのベストショット＆点描画アートから、好きな絵柄・アイテム・プリント位置や大きさを選んでオーダーできる専用ページです。">
+  <link rel="canonical" href="https://kaoruchan333.github.io/himi-order/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ひみショップ｜写真から選ぶオーダー専用ページ">
+  <meta property="og:description" content="実物ひみ写真のビフォーアフター付き。好きなひみの絵柄・アイテム・プリント位置を4ステップで無料リクエストできます。">
+  <meta property="og:url" content="https://kaoruchan333.github.io/himi-order/">
+  <meta property="og:image" content="https://kaoruchan333.github.io/himi-order/img/real_himi_jacket.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -178,7 +185,7 @@
     <header class="hero">
       <span class="eyebrow">HIMI CUSTOM ORDER</span>
       <h1>ひみの写真から選ぶ<br>オーダー専用ページ</h1>
-      <p>完成品だけでなく、「このひみでTシャツを作ってほしい」「左胸に小さく入れてほしい」「背中に大きく入れてほしい」というご希望を、下の3ステップでそのままリクエストできます。いただいたご要望をもとにSUZURIへ専用アイテムをご用意します。</p>
+      <p>完成品だけでなく、「このひみでTシャツを作ってほしい」「左胸に小さく入れてほしい」「背中に大きく入れてほしい」というご希望を、下の4ステップでそのままリクエストできます。いただいたご要望をもとにSUZURIへ専用アイテムをご用意します。</p>
       <div class="hero-actions">
         <a class="hero-btn" href="https://suzuri.jp/himi_tenkawa/products" target="_blank" rel="noopener">すぐ買える完成品を見る（SUZURI）→</a>
         <a class="hero-btn ghost" href="#step1">カスタムをえらぶ ↓</a>
@@ -285,9 +292,22 @@
       </ul>
     </section>
 
+    <section class="step-box" style="margin-top:20px;">
+      <div class="step-head">
+        <span class="step-num" style="background:#5a7060;">無料</span>
+        <h2>今は見るだけ・もう少し知りたい方へ</h2>
+      </div>
+      <p class="step-sub">オーダーは必要なタイミングで大丈夫です。まずは天川村の歌や、前田薫の無料5通の手紙から気軽に触れてみてください。</p>
+      <div class="action-row" style="margin-top:12px;">
+        <a class="btn-secondary" href="/songs/">うた試聴館（無料フル2曲あり）→</a>
+        <a class="btn-secondary" href="/kokoro-5/">無料5通の手紙を受け取る →</a>
+        <a class="btn-secondary" href="/links/">公式リンク一覧へ →</a>
+      </div>
+    </section>
+
     <footer>
       <p>天川の猫仙人 ひみ 公式オーダーページ</p>
-      <p style="margin-top:4px;">すべての売上は手数料を除いた全額が天川寺子屋の資金になります。</p>
+      <p style="margin-top:4px;">売上は手数料を除いた全額が天川寺子屋の資金になります。</p>
     </footer>
   </div>
 
@@ -301,7 +321,7 @@
       { id: "No.06", name: "和紙と草むらのひみ「希実」（水墨風）", img: "/himi-order/img/06_grass_sumie.jpg" },
       { id: "No.07", name: "天川の清流と紅葉のひみ（丸紋）", img: "/himi-order/img/07_tenkawa_river.jpg" },
       { id: "No.08", name: "立体ジッパーひみ（極小ロゴ入り）", img: "/himi-order/img/08_zipper_logo.jpg" },
-      { id: "その他", name: "SNS・YouTubeの別のひみ写真で相談", img: "/himi-order/img/01_pure_zipper.jpg" }
+      { id: "その他", name: "SNS・YouTubeの別のひみ写真で相談", img: null }
     ];
     const ITEMS = ["Tシャツ", "トレーナー（スウェット）", "パーカー", "トートバッグ", "マグカップ", "ステッカー", "その他（相談）"];
     const COLORS = ["白（ホワイト）", "生成り（ナチュラル）", "薄グレー（アッシュ）", "黒・チャコール", "おまかせ"];
@@ -327,7 +347,9 @@
         btn.type = "button";
         btn.className = "art-card" + (state.art.id === a.id ? " selected" : "");
         btn.innerHTML = `
-          <img src="${a.img}" alt="${a.name}" loading="lazy">
+          ${a.img
+            ? `<img src="${a.img}" alt="${a.name}" loading="lazy">`
+            : `<div style="aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eef3ef;color:#2c5234;gap:6px;font-size:13px;font-weight:700;"><span style="font-size:28px;">📷</span><span>別の写真で相談</span></div>`}
           <div class="art-meta">
             <div class="art-no">${a.id}</div>
             <div class="art-name">${a.name}</div>
