@@ -86,19 +86,12 @@
   </section>
 
   <section class="card">
-    <h2>無料で受け取る</h2>
-    <form id="optinForm">
-      <label for="name">お名前（ニックネーム可）</label>
-      <input id="name" name="name" type="text" required placeholder="例：かおる">
-      <label for="email">メールアドレス</label>
-      <input id="email" name="email" type="email" required placeholder="you@example.com">
-      <p class="consent">
-        ※ご入力いただいたアドレスへ確認メールをお送りします。確認ボタンを押すと1通目が届きます。全5通で自動終了し、各メール末尾のリンクからいつでも1クリックで配信停止できます。
-      </p>
-      <button type="submit" id="submitBtn">5通の手紙を無料で受け取る</button>
-      <div class="status" id="status"></div>
-      <p class="note">完全無料・5通で終了・売り込みメルマガへの自動移行はありません</p>
-    </form>
+    <h2>1通目の記事を先に読む</h2>
+    <p role="status">登録後に別のご案内が届いていたため、現在、5通の手紙の配信を確認しています。お申し込みくださった方には、お詫び申し上げます。</p>
+    <p>最初にお届けする記事は、メールアドレスを入力せずにお読みいただけます。</p>
+    <p><a href="https://note.com/nanbodemo/n/n12dcd803185f">「出し切る」が本当に連れてくるもの</a></p>
+    <p>今日の小さな一歩：安全に落ち着ける場所で、ゆっくり息を吐いてみてください。無理に気持ちを掘り返さなくても大丈夫です。</p>
+    <p>正しく5通をお届けできることを確認でき次第、受付を再開します。</p>
   </section>
 
   <p class="direct-consult">
@@ -110,32 +103,6 @@
   <p class="note" style="margin-top:24px;">天川寺子屋 ・ すべての活動は「自分らしく生きられない人をゼロに」へ循環します</p>
 </div>
 
-<script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyLxynNEBS8-EljFwn4_PzMlm7EkEeC8CEn_CJppkpckPZusCh-d-NMJXHzL5GzH1si/exec";
-const COHORT = "kokoro-5-v1-20261127";
-document.getElementById("optinForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById("submitBtn");
-  const st = document.getElementById("status");
-  btn.disabled = true;
-  st.textContent = "送信しています…";
-  try {
-    const fd = new URLSearchParams({
-      action: "register",
-      cohort: COHORT,
-      name: document.getElementById("name").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      consent: "true"
-    });
-    const res = await fetch(GAS_URL, { method: "POST", body: fd });
-    const text = await res.text();
-    st.textContent = res.ok ? "確認メールをお送りしました。受信ボックスをご確認ください。" : "送信できませんでした。時間をおいてお試しください。";
-  } catch (err) {
-    st.textContent = "通信エラーが発生しました。時間をおいてお試しください。";
-  } finally {
-    btn.disabled = false;
-  }
-});
-</script>
+
 </body>
 </html>
