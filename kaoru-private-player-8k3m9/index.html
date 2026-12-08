@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="かおるの歌" />
+  <meta name="theme-color" content="#141210" />
+  <title>かおるちゃんの歌 | 前田薫</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+  <style>
+    :root {
+      --bg: #141210;
+      --surface: #201d19;
+      --surface-active: #2c2721;
+      --text: #f7f3ec;
+      --muted: #a69c8e;
+      --accent: #e5a454;
+      --accent-soft: rgba(229, 164, 84, 0.16);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #2a231b 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 16px) 16px calc(env(safe-area-inset-bottom, 20px) + 20px);
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 12px;
+    }
+    .header {
+      text-align: center;
+    }
+    .header .kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+    .artwork-wrap {
+      width: 240px;
+      height: 240px;
+      margin: 4px auto 0;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border);
+      transition: transform 0.35s ease;
+    }
+    .artwork-wrap.playing {
+      transform: scale(1.03);
+    }
+    .artwork-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .now-meta {
+      text-align: center;
+      margin-top: 2px;
+    }
+    .now-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .now-artist {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .icon-btn:active { background: rgba(255,255,255,0.1); }
+    .icon-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text);
+      color: #141210;
+      font-size: 26px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .play-btn:active { transform: scale(0.94); }
+    .mode-badge {
+      text-align: center;
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 18px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 6px 10px;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mini-btn.active {
+      color: var(--accent);
+      border-color: rgba(229, 164, 84, 0.5);
+      background: var(--accent-soft);
+    }
+    .move-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .move-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .move-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .track-item.active {
+      background: var(--surface-active);
+      border: 1px solid rgba(229, 164, 84, 0.35);
+    }
+    .track-num {
+      width: 22px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .track-item.active .track-num { color: var(--accent); }
+    .track-info { flex: 1; min-width: 0; }
+    .track-name {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+    }
+    .lyrics-toggle, .share-btn {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .share-btn {
+      border-color: rgba(229, 164, 84, 0.35);
+      color: var(--accent);
+    }
+    .lyrics-box {
+      display: none;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      line-height: 1.9;
+      font-size: 15px;
+      color: #ede6da;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .lyrics-box.open { display: block; }
+    .install-tip {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      padding: 4px 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="kicker">KAORU MAEDA ORIGINAL</div>
+      <h1>かおるちゃんの歌</h1>
+    </header>
+
+    <div class="artwork-wrap" id="artworkWrap">
+      <img src="./icon-512.png?v=2" alt="かおるちゃんの歌 ジャケット" />
+    </div>
+
+    <div class="now-meta">
+      <h2 class="now-title" id="nowTitle">雲の歩みで</h2>
+      <p class="now-artist" id="nowArtist">前田薫</p>
+    </div>
+
+    <div class="progress-wrap">
+      <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="再生位置" />
+      <div class="time-row">
+        <span id="curTime">0:00</span>
+        <span id="durTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="icon-btn active" id="repeatBtn" title="リピート切替" aria-label="リピート切替">🔁</button>
+      <button class="icon-btn" id="prevBtn" title="前の曲" aria-label="前の曲">⏮</button>
+      <button class="play-btn" id="playBtn" title="再生 / 一時停止" aria-label="再生">▶</button>
+      <button class="icon-btn" id="nextBtn" title="次の曲" aria-label="次の曲">⏭</button>
+      <button class="icon-btn" id="shuffleBtn" title="シャッフル再生" aria-label="シャッフル再生">🔀</button>
+    </div>
+    <div class="mode-badge" id="modeBadge">全曲リピート ON（CD連続再生）</div>
+
+    <section class="section-card">
+      <div class="section-head">
+        <span>プレイリスト</span>
+        <div class="head-actions">
+          <button class="mini-btn" id="reorderToggleBtn" type="button">曲順を変える</button>
+          <span id="trackCount">13曲</span>
+        </div>
+      </div>
+      <div class="track-list" id="trackList"></div>
+    </section>
+
+    <div>
+      <div class="action-row">
+        <button class="lyrics-toggle" id="lyricsToggle">歌詞を見る</button>
+        <button class="share-btn" id="shareBtn">人にシェアする</button>
+      </div>
+      <div class="lyrics-box" id="lyricsBox"></div>
+    </div>
+
+    <p class="install-tip">
+      URLをLINE等で送るだけで、相手もそのまま全曲聴けます。<br />
+      iPhoneのSafariで「共有（□↑）→ ホーム画面に追加」を押すとアプリのように使えます。
+    </p>
+
+    <audio id="audio" preload="metadata" playsinline></audio>
+  </main>
+
+  <script>
+    const TRACKS = [
+      {
+        title: "雲の歩みで",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/kumo-no-ayumi-de.mp3?v=21",
+        lyrics: `時計 見上げては
+胸が せく
+何か 奪われた
+気がしてた
+急ぐこと ばかりが
+今日を うずめる
+
+待った だけなのに
+待たされたと 思ってた
+待たせてると 責めていた
+奪われてなど いなかった
+ただ 待っただけ
+今も 風が 吹いている
+
+誰か 待たせては
+息を のむ
+ダメな 自分だと
+目を ふせる
+責めること ばかりが
+胸を うずめる
+
+待った だけなのに
+待たされたと 思ってた
+待たせてると 責めていた
+奪われてなど いなかった
+ただ 待っただけ
+今も 風が 吹いている
+
+急ぐ 心の 手を ほどき
+雲の 歩みで 息を する
+止まった ように 見えた 日に
+何が そこに あったろう
+
+待った だけなのに
+待たされたと 思ってた
+待たせてると 責めていた
+奪われてなど いなかった
+ただ 待っただけ
+今も 風が 吹いている
+
+待った だけなのに
+待たされたと 思ってた
+待たせてると 責めていた
+奪われてなど いなかった
+ただ 待っただけ
+今も 風が 吹いている
+
+ただ 待っただけ
+ただ 待っただけ
+今日の 空と……`
+      },
+      {
+        title: "無限に広がる空の旅",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/mugen-sora-no-tabi.mp3?v=21",
+        lyrics: `朝の 川に
+水を 浴びて
+般若 心経
+風に 唱え
+朝日 夕日
+真っ赤な 紅葉
+遠い 宇宙が
+もう 息づいてる
+
+色即是空　空即是色
+すべては ひとつ　ひとつは すべて
+あると いえば あり
+ないと いえば ない
+たどり着く 場所なんて ない
+あるがままに　赴くままに
+無限に 広がる　くうの 旅
+
+母の 優しさ
+何気ない 手に
+目の前に ない
+誰かを 想い
+愛しさ 溢れ
+ほどける 胸に
+小さな 種が
+そらを 抱いている
+
+色即是空　空即是色
+すべては ひとつ　ひとつは すべて
+あると いえば あり
+ないと いえば ない
+たどり着く 場所なんて ない
+あるがままに　赴くままに
+無限に 広がる　くうの 旅
+
+とらわれない　こだわらない
+とらわれないことにも　とらわれず
+こだわらないことにも　こだわらず
+百回 めぐって　笑うだけ
+祓い給え　清め給え
+宇宙と 魂は　ひとつ
+
+色即是空　空即是色
+すべては ひとつ　ひとつは すべて
+あると いえば あり
+ないと いえば ない
+たどり着く 場所なんて ない
+あるがままに　赴くままに
+無限に 広がる　くうの 旅
+
+色即是空　空即是色
+すべては ひとつ　ひとつは すべて
+あると いえば あり
+ないと いえば ない
+たどり着く 場所なんて ない
+あるがままに　赴くままに
+無限に 広がる　くうの 旅
+
+色即是空　空即是色
+すべては ひとつ　ひとつは すべて
+あるがままに　赴くままに
+無限に 広がる　くうの 旅……`
+      },
+      {
+        title: "そのまんまで",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/sonomamade.mp3?v=17",
+        lyrics: `[1番]
+夕焼けの空に
+白い息　溶けてゆく
+あれだけ言ってるのに
+なんで分かってくれないの
+しんどい時は　それでいい
+分からなくても　いいんじゃない
+
+[サビ]
+そのまんまで　変わらなくても
+あなたの価値は　変わらない
+何をやってもいいし　やらなくてもいい
+何を選んでも　大丈夫
+
+[2番]
+向かい風　吹けば
+足元を　踏みしめる
+やめとけ言われるたび
+今の覚悟を　確かめる
+反対された時でさえ
+受け取るものが　あるんじゃない
+
+[サビ]
+そのまんまで　変わらなくても
+あなたの価値は　変わらない
+何をやってもいいし　やらなくてもいい
+何を選んでも　大丈夫
+
+[橋]
+明日の空は　誰にも分からない
+雪の道に　刻む足跡
+本当は　どこへ進みたいの？
+今のあなたは　何を選ぶ？
+
+[ラストサビ]
+そのまんまで　変わらなくても
+あなたの価値は　変わらない
+何をやってもいいし　やらなくてもいい
+何を選んでも　大丈夫
+
+[締め]
+そのまんまで
+今のままで　大丈夫`
+      },
+      {
+        title: "家族ブランコ（復刻版）",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/kazoku_buranko.mp3?v=14",
+        lyrics: `[1番]
+晴れ渡る空の下
+母という優しい女性（ひと）と
+父という強い男性（ひと）と
+手を繋いだ散歩道で
+足がふっと浮き上がった
+家族ブランコ
+
+[サビ]
+揺られる楽しさ
+揺れる心
+全てが愛に包まれていた
+
+[2番]
+澄み渡る川の流れ
+母という柔らかい女性（ひと）と
+父という賢い男性（ひと）と
+一緒に歩いた河川敷で
+手を振り切って激しく揺れた
+家族ブランコ
+
+[サビ]
+揺さぶられる悲しさ
+揺さぶられる想い
+それが愛とは気づかずに
+
+[橋]
+父も母も人なんだ
+そして私も人なんだ
+完璧な人などいないんだ
+全ては愛なんだと
+教えてくれてたんだ
+
+[3番]
+晴れ渡る空の下
+母という強い女性（ひと）と
+父という優しい男性（ひと）と
+手を繋いだ散歩道で
+心がふっと浮き上がった
+家族ブランコ
+
+[締め]
+強さも弱さも
+賢さも優しさも
+全て持っている
+あなたは愛の人なんだ
+あなたは愛の人なんだ
+私の中でずっと優しく
+揺れて、揺れ続ける
+ブランコ`
+      },
+      {
+        title: "夢叶える時（復刻版）",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/yumekanaeru.mp3",
+        lyrics: `[1番]
+誰にも言えない葛藤と
+わかって欲しい頑張りと
+認められたくて
+認められなくて
+それでも挫けず通う日々
+俺は俺で在り続けたい
+そう言い聞かせながら
+強さと弱さが交差する
+
+[サビ]
+さぁ〜行こう！
+夢叶えるこの道に
+自分の足で立ち続ける
+さぁ〜行こう！
+一人で泣いた夜もあるけれど
+笑って感謝する今がある
+勇気を出して前を見てここから踏み出す一歩
+消せない覚悟
+「決めたから」
+
+[2番]
+自分で選んだ道だから
+誰にも邪魔はさせないと
+だけど逃げたくて
+逃げられなくて
+それでも挫けず諦めず
+信じれば超えていける
+出来るまでやり続ける
+不安と希望が交差する
+
+[サビ]
+さぁ〜行こう！
+夢叶えるこの道に
+自分の足で立ち続ける
+さぁ〜行こう！
+一人で泣いた夜もあるけど
+笑って感謝する今がある
+勇気を出して前を見てここから踏み出す一歩
+夢叶う時
+「決めたから」
+
+[橋]
+母を見て踏ん張り、父を見て迷い
+それでも夢叶う時
+「決めたから」
+
+[ラストサビ]
+さぁ〜行こう！
+夢叶えるこの道に
+自分の足で立ち続ける
+さぁ〜行こう！
+一人で泣いた夜もあるけれど
+笑って感謝する今がある
+勇気を出して前を見てここから踏み出す一歩
+夢叶う時
+「決めたから」`
+      },
+      {
+        title: "わからないから",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/wakaranai.mp3",
+        lyrics: `[1番]
+朝の光で　ちいさな声
+おなかか　外か　抱っこなのか
+言葉を持たない　あなたの前で
+私は　じっと耳をすます
+
+[サビ]
+わからないから　そばにいる
+わからないから　手をのばす
+わかったつもりが　いちばん遠い
+今日も　あなたをわかろうとする
+
+[2番]
+同じ言葉で　暮らすひと
+言ったでしょうと　口をとがらせ
+わかってほしいと　願うたびに
+私は　何を見ていたろう
+
+[サビ]
+わからないから　そばにいる
+わからないから　手をのばす
+わかったつもりが　いちばん遠い
+今日も　あなたをわかろうとする
+
+[橋]
+言葉の届かぬ　旅先で
+身ぶりで笑った　あの日のように
+あなたに向けた　とげの先に
+映っていたのは　私だった
+
+[ラストサビ]
+わからないから　そばにいる
+わからないから　手をのばす
+わかったつもりが　いちばん遠い
+今日も　あなたをわかろうとする
+
+[締め]
+わからないから　そばにいる
+わからないから……`
+      },
+      {
+        title: "傘をたたんで",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/kasa.mp3",
+        lyrics: `[1番]
+窓を閉じても
+雨は鳴る
+目をそらしても
+影はつく
+晴れたはずの空に
+また 雲がくる
+
+[サビ]
+光も 影も
+雨も 晴れも
+消さなくていい
+そのまま 降らせて
+泣いた空の あとに
+土は やわらかい
+
+[2番]
+傘をたたんで
+濡れてみる
+その影の奥
+何がある
+痛む場所のそばに
+ただ 灯（ひ）がともる
+
+[サビ]
+光も 影も
+雨も 晴れも
+消さなくていい
+そのまま 降らせて
+泣いた空の あとに
+土は やわらかい
+
+[橋]
+あの雨は
+何を 知らせに来たの
+冷たさの 奥で
+誰が 待っていたの
+
+[締め]
+雨のあと
+光も 影も
+そのままで`
+      },
+      {
+        title: "らしさ",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/rashisa.mp3",
+        lyrics: `[1番]
+泣いていいよ、悲しいときは
+笑っていいよ、嬉しいときは
+我慢ばかりしてきたけれど
+もうそろそろ、いいんじゃない？
+
+[サビ]
+森を見れば緑だし
+空を見たら青だし
+私は私らしく
+私は私でいい
+感情も言葉も、想うがままに
+私の足で歩むもの
+
+[2番]
+叫んでいいよ、苦しいときは
+逃げてもいいよ、辛いときは
+無理ばかりしてきたけれど
+もうそろそろ、いいんじゃない？
+
+[サビ]
+森を見れば緑だし
+空を見たら青だし
+私は私らしく
+私は私でいい
+感情も言葉も、想うがままに
+私の足で歩むもの
+
+[橋]
+変えられない、大切なもの
+変わっていく、大切なものも
+正解も、答えも
+どこにある？
+決めるのは、誰？
+全ては流れ、変わりゆく
+
+[締め]
+私は私であればいい
+人は人であればいい
+想うがままに、ありのままに`
+      },
+      {
+        title: "そこに生まれるノーサイド",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：前田薫・AI",
+        src: "./audio/noside.mp3",
+        lyrics: `ただひたすらに
+ただ真っ直ぐに
+ただ栄光に向かって
+
+進みたい想いがあり
+進めない現実があり
+進めなくても進むしかなく
+数々の逆境を乗り越えて来た
+
+何か得られるわけでなく
+特別になれるわけでなく
+それでも気づけば今がある
+
+出会いの全てに救われて来た
+人間一人では生きていけないと
+出会いが全てを教えてくれたんだ
+
+なぜ人は出会うのか
+なぜ人は逆境に向かうのか
+向き合うことが出会いを生み
+出会いで向き合い、気づいていく
+
+ただひたすらに
+ただ真っ直ぐに
+ただ栄光に向かって
+
+今も逆境という出会いに
+向き合い歩む道
+ワンフォーオール
+オールフォアワン
+一人は全てのために
+全ては一人のために
+
+逆境と出会いが重なりあえば
+そこに生まれるノーサイド`
+      },
+      {
+        title: "めおとみち",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
+        src: "./audio/meotomichi.mp3",
+        lyrics: `続けることでわかることがある
+続けることで気づくことがある
+
+喧嘩ばかりしてきたけれど
+それも続けてきたことで
+続けることで感謝をし、
+続けることで愛を知り。
+
+生きてることは続けることで、続けることは生きること
+
+ありがとう、愛してる、おかげさまで今がある
+
+ありがとう今もこれからも
+二人で歩く夫婦道
+
+続けることで生まれるものもある
+続けることで失うものもある
+
+喧嘩ばかりしてきたけれど
+それでも、続けてきたことで
+
+続けるしかない人生を知り
+続けるしかない道があり
+
+生きることとは歩むこと
+歩むこととは生きること
+
+ありがとう、愛してる、おかげさまで今がある
+
+あなたと続けるこの道は
+生まれて死ぬまで夫婦みち
+
+続けることで感謝をし、続けることで愛を知り
+生きることは続けることで、続けることは生きること
+
+ありがとう、愛してる、おかげさまで今がある
+
+今まで今もこれからも、本当にありがとう
+
+夫婦みち`
+      },
+      {
+        title: "どうせそうなる",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
+        src: "./audio/douse.mp3",
+        lyrics: `互いのリズムが
+重なり合う
+想いを乗せて
+届けたい音色
+
+音符が踊り
+奏で合えば
+君の夢は叶うだろう
+
+音のない
+世界に
+メロディーを
+楽しむ言葉に
+載せていこう
+
+どうせそうなる。 そうなる。
+一歩踏み出し
+自分の色で
+楽しめば
+
+どうせそうなる。 そうなる。
+気の向くままに
+あとは音色を
+楽しむだけさ。
+
+互いの想いが
+重なり合う
+白いキャンパスに
+溢れるアートを！
+
+色が重なり
+まざりあえば
+僕らの夢は叶うだろう
+
+味気ない
+世界に魂を
+言葉に、言霊を
+乗せて
+
+どうせそうなる。そうなる。
+流れるままに
+歩みだせば
+奏でるだけさ
+
+どうせそうなる。そうなる。
+一歩踏み出し
+あとは世界を、楽しむだけさ
+
+どうせそうなる。 そうなる。
+一歩踏み出し
+自分の色で
+楽しめば
+
+どうせそうなる。 そうなる。
+気の向くままに
+あとは音色を
+楽しむだけさ
+
+君の夢は
+僕らの夢は叶うだろう`
+      },
+      {
+        title: "出会いの数だけ世界は広がる",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
+        src: "./audio/deai.mp3",
+        lyrics: `何が見えてるの？　それは本当なの？
+信じる事はとても大事で危険
+
+たまには見えるもの疑って
+見えない想いを信じてみなよ
+
+何が聞こえるの？　それは本当なの？
+信じる事はとても大事で危険
+
+たまには聴こえるもの疑って
+聞こえない想いを信じてみなよ
+
+出会いの数だけ世界は広がる
+同じもの見てる人はこの世にいないんだ
+出会いの数だけ世界が変わる
+人の数だけの景色があるよ
+
+何を知ってるの？　それは本当なの？
+信じる事はとても大事で危険
+
+人はそれぞれ違うもの
+受け取り方も違うもの
+
+出会いの数だけ世界は広がる
+同じものを見てる人はこの世にいないんだ
+出会いの数だけ世界が変わる
+人の数だけの物語がある
+
+出会いの数だけ世界が広がる
+同じ言葉聞く人はこの世にいないんだ
+出会いの数だけ世界は変わる
+人の数だけの意味が生まれる
+
+たまには伝える言葉をかえて
+見えない想いを信じてみなよ。`
+      },
+      {
+        title: "桜の音色",
+        artist: "前田薫",
+        subtitle: "作詞：前田薫 ／ 作曲：そがひろし",
+        src: "./audio/sakura.mp3",
+        lyrics: `つぼみが奏で始める
+ふと立ち止まる桜木の下で
+今という瞬間（とき）と永遠（とわ）と
+長いようで、短いようで
+
+振り返る君の笑顔に
+全ての闇が消えていく
+
+心地い風の香りと
+歌い始めた桜のつぼみ
+
+そっと寄り添い握る手に
+全ての温もり 感じた
+
+今までごめんね
+素直になれたとき
+四月の音色が響き渡る
+これからは 「ありがとう」を
+告げようと・・・
+
+風が温め始める
+ふと立ち止まる桜木の下で
+
+夕日という終わりと どこかの始まりと
+綺麗なようで儚いようで
+
+遠く見つめる眼差しに
+愛しい気持ちが溢れ出す
+
+美しい陽の光と
+歌い始めた桜のつぼみ
+
+そっと寄り添い抱く肩に
+君の弱さを感じた
+
+こんなに怖かったんだね
+君の気持ちに触れたとき
+
+四月の音色が響き渡る
+これからは 僕が君を 守ろうと・・・
+
+守ってるようで攻めていた
+愛してるようで愛されてた
+与えてるようで求めていた
+傷つけて来て 気づけた・・・
+
+信じられない気持ちは
+本当は自分への気持ちで
+疑う心も・・・
+
+たとえどんなに苦しくても
+ふと立ち止まる桜木の下で
+
+全てを解り、全てを許し
+甘いようで厳しいようで
+
+頬を伝うその涙に
+（やっと）弱さを愛せたんだ
+
+ここからの全てを
+その一美（ひとみ）に注ぎ込む
+
+さくらの音色が響き渡る
+これからは 互いが 一つだと・・・
+
+花びらが舞い始める
+ふと立ち止まる桜木の下で`
+      }
+    ];
+
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const repeatBtn = document.getElementById("repeatBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const reorderToggleBtn = document.getElementById("reorderToggleBtn");
+    const seekBar = document.getElementById("seekBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowArtist = document.getElementById("nowArtist");
+    const artworkWrap = document.getElementById("artworkWrap");
+    const trackListEl = document.getElementById("trackList");
+    const trackCountEl = document.getElementById("trackCount");
+    const modeBadge = document.getElementById("modeBadge");
+    const lyricsToggle = document.getElementById("lyricsToggle");
+    const lyricsBox = document.getElementById("lyricsBox");
+    const shareBtn = document.getElementById("shareBtn");
+
+    const ORDER_KEY = "kaoru_music_order_v2";
+    function loadSavedOrder() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ORDER_KEY) || "null");
+        if (!Array.isArray(saved) || saved.length !== TRACKS.length) return;
+        const bySrc = new Map(TRACKS.map((t) => [t.src, t]));
+        const reordered = saved.map((s) => bySrc.get(s)).filter(Boolean);
+        if (reordered.length === TRACKS.length) {
+          TRACKS.splice(0, TRACKS.length, ...reordered);
+        }
+      } catch (_) {}
+    }
+    function saveOrder() {
+      try {
+        localStorage.setItem(ORDER_KEY, JSON.stringify(TRACKS.map((t) => t.src)));
+      } catch (_) {}
+    }
+    loadSavedOrder();
+
+    let currentIdx = 0;
+    let repeatMode = "all";
+    let shuffleMode = false;
+    let reorderMode = false;
+    let shuffleQueue = [];
+    let shuffleHistory = [];
+    let isSeeking = false;
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateModeBadge() {
+      const repLabel =
+        repeatMode === "all" ? "全曲リピート ON" :
+        repeatMode === "one" ? "1曲リピート ON" : "リピート OFF";
+      const shufLabel = shuffleMode ? " ・ シャッフル ON" : "";
+      modeBadge.textContent = `${repLabel}${shufLabel}`;
+    }
+
+    function refillShuffleQueue(excludeIdx) {
+      const pool = TRACKS.map((_, i) => i).filter((i) => i !== excludeIdx);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      shuffleQueue = pool;
+    }
+
+    function updateMediaSession() {
+      if (!("mediaSession" in navigator)) return;
+      const t = TRACKS[currentIdx];
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title,
+        artist: t.artist,
+        album: "かおるちゃんの歌",
+        artwork: [{ src: "./icon-512.png?v=2", sizes: "512x512", type: "image/png" }]
+      });
+      navigator.mediaSession.setActionHandler("play", () => playTrack());
+      navigator.mediaSession.setActionHandler("pause", () => pauseTrack());
+      navigator.mediaSession.setActionHandler("previoustrack", () => prevTrack());
+      navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
+    }
+
+    function moveTrack(fromIdx, delta) {
+      const toIdx = fromIdx + delta;
+      if (toIdx < 0 || toIdx >= TRACKS.length) return;
+      const currentSrc = TRACKS[currentIdx].src;
+      const [moved] = TRACKS.splice(fromIdx, 1);
+      TRACKS.splice(toIdx, 0, moved);
+      currentIdx = TRACKS.findIndex((t) => t.src === currentSrc);
+      saveOrder();
+      if (shuffleMode) refillShuffleQueue(currentIdx);
+      renderList();
+    }
+
+    function renderList() {
+      trackCountEl.textContent = `${TRACKS.length}曲`;
+      trackListEl.innerHTML = TRACKS.map((t, i) => `
+        <div class="track-item ${i === currentIdx ? "active" : ""}" data-idx="${i}">
+          <div class="track-num">${i === currentIdx ? "▶" : i + 1}</div>
+          <div class="track-info">
+            <div class="track-name">${t.title}</div>
+            <div class="track-sub">${t.subtitle}</div>
+          </div>
+          ${reorderMode ? `
+            <div class="move-btns">
+              <button class="move-btn" type="button" data-move="-1" data-idx="${i}" ${i === 0 ? "disabled" : ""} aria-label="上へ">↑</button>
+              <button class="move-btn" type="button" data-move="1" data-idx="${i}" ${i === TRACKS.length - 1 ? "disabled" : ""} aria-label="下へ">↓</button>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+      trackListEl.querySelectorAll(".track-item").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest(".move-btn")) return;
+          loadTrack(Number(el.dataset.idx), true);
+        });
+      });
+      trackListEl.querySelectorAll(".move-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveTrack(Number(btn.dataset.idx), Number(btn.dataset.move));
+        });
+      });
+    }
+
+    function loadTrack(idx, autoplay = false) {
+      currentIdx = (idx + TRACKS.length) % TRACKS.length;
+      const t = TRACKS[currentIdx];
+      audio.src = t.src;
+      nowTitle.textContent = t.title;
+      nowArtist.textContent = t.subtitle;
+      lyricsBox.textContent = t.lyrics;
+      seekBar.value = 0;
+      curTime.textContent = "0:00";
+      durTime.textContent = "0:00";
+      renderList();
+      updateMediaSession();
+      if (autoplay) playTrack();
+    }
+
+    function playTrack() {
+      audio.play().then(() => {
+        playBtn.textContent = "⏸";
+        artworkWrap.classList.add("playing");
+      }).catch(() => {});
+    }
+
+    function pauseTrack() {
+      audio.pause();
+      playBtn.textContent = "▶";
+      artworkWrap.classList.remove("playing");
+    }
+
+    function prevTrack() {
+      if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+      } else if (shuffleMode && shuffleHistory.length > 0) {
+        const prevIdx = shuffleHistory.pop();
+        loadTrack(prevIdx, true);
+      } else {
+        loadTrack(currentIdx - 1, true);
+      }
+    }
+
+    function nextTrack() {
+      if (shuffleMode) {
+        shuffleHistory.push(currentIdx);
+        if (shuffleQueue.length === 0) {
+          refillShuffleQueue(currentIdx);
+        }
+        const nextIdx = shuffleQueue.shift();
+        loadTrack(nextIdx, true);
+      } else {
+        loadTrack(currentIdx + 1, true);
+      }
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) playTrack(); else pauseTrack();
+    });
+    prevBtn.addEventListener("click", prevTrack);
+    nextBtn.addEventListener("click", nextTrack);
+
+    repeatBtn.addEventListener("click", () => {
+      if (repeatMode === "all") {
+        repeatMode = "one";
+        repeatBtn.textContent = "🔂";
+        repeatBtn.classList.add("active");
+      } else if (repeatMode === "one") {
+        repeatMode = "off";
+        repeatBtn.textContent = "🔁";
+        repeatBtn.classList.remove("active");
+      } else {
+        repeatMode = "all";
+        repeatBtn.textContent = "🔁";
+        repeatBtn.classList.add("active");
+      }
+      updateModeBadge();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      shuffleMode = !shuffleMode;
+      shuffleBtn.classList.toggle("active", shuffleMode);
+      if (shuffleMode) {
+        shuffleHistory = [];
+        refillShuffleQueue(currentIdx);
+      }
+      updateModeBadge();
+    });
+
+    reorderToggleBtn.addEventListener("click", () => {
+      reorderMode = !reorderMode;
+      reorderToggleBtn.classList.toggle("active", reorderMode);
+      reorderToggleBtn.textContent = reorderMode ? "完了" : "曲順を変える";
+      renderList();
+    });
+
+    function toggleLyrics() {
+      const open = lyricsBox.classList.toggle("open");
+      lyricsToggle.textContent = open ? "歌詞を閉じる" : "歌詞を見る";
+    }
+    lyricsToggle.addEventListener("click", toggleLyrics);
+
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "かおるちゃんの歌 | 前田薫",
+        text: `前田薫の歌『${TRACKS[currentIdx].title}』ほか全${TRACKS.length}曲を聴いてみてください`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const orig = shareBtn.textContent;
+        shareBtn.textContent = "URLをコピーしました！";
+        setTimeout(() => { shareBtn.textContent = orig; }, 2000);
+      } catch (_) {}
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      durTime.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (isSeeking || !isFinite(audio.duration)) return;
+      seekBar.value = (audio.currentTime / audio.duration) * 100;
+      curTime.textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener("ended", () => {
+      if (repeatMode === "one") {
+        audio.currentTime = 0;
+        playTrack();
+      } else if (repeatMode === "all") {
+        nextTrack();
+      } else if (currentIdx < TRACKS.length - 1) {
+        nextTrack();
+      } else {
+        pauseTrack();
+      }
+    });
+
+    seekBar.addEventListener("input", () => { isSeeking = true; });
+    seekBar.addEventListener("change", () => {
+      if (isFinite(audio.duration)) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+      isSeeking = false;
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
+    }
+
+    loadTrack(0, false);
+  </script>
+</body>
+</html>
