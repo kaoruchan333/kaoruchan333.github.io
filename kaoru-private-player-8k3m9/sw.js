@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaoru-private-player-8k3m9-v21';
+const CACHE_NAME = 'kaoru-private-player-8k3m9-v22';
 const ASSETS = [
   './',
   './index.html',
